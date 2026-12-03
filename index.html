@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#008069">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#ffffff;--panel:#ffffff;--line:#e9edef;--ink:#111b21;--mute:#667781;--go:#00a884;--goink:#ffffff;--live:#ea4335;--ok:#25d366;--soft:#d9fdd3;--head:#008069;--title:#ffffff;--rim:#b9ecd9;--link:#027eb5;--req:#e7fce3;--glow:rgba(0,168,132,.28);--chat:#efeae2;--chatbg:#efeae2;--mfs:16px;--bar:#f0f2f5;--shadow:0 1px 2px rgba(11,20,26,.10)}
@@ -180,11 +180,14 @@ details{box-shadow:none}
 #fx-panel{position:fixed;inset:0;background:rgba(17,27,33,.25);z-index:15;display:flex;align-items:flex-end;justify-content:center}
 #fx-panel .sheet{background:#fff;border-radius:20px 20px 0 0;padding:16px;width:100%;max-width:520px;display:flex;flex-direction:column;gap:12px;box-shadow:0 -4px 24px rgba(0,0,0,.12)}
 .sw.fxs button{width:74px;height:56px;border-radius:12px;font-size:12px;font-weight:650;color:#22303a;display:grid;place-items:center;text-shadow:0 0 3px #fff}
+#logo{border-radius:9px;flex:none}
+.hero{width:100%;height:auto;border-radius:18px;display:block}
+.hero.small{max-width:300px;margin:6px auto 0}
 </style>
 </head>
 <body>
 <header>
-  <h1 id="t-title">Over</h1>
+  <img id="logo" src="icon-192.png" alt="" width="34" height="34"><h1 id="t-title">Over</h1>
   <button class="chip hide" id="back"></button>
   <button class="chip hide" id="leave"></button>
   <button class="chip" id="lang" aria-label="Language">العربية</button>
@@ -196,6 +199,7 @@ details{box-shadow:none}
       <div class="note hide" id="ioshint"></div>
     </div>
     <div id="h-start">
+      <img class="hero" src="welcome.jpg" alt="" width="960" height="540">
       <p id="t-hintro"></p>
       <label><span id="t-hname"></span><input id="h-name" maxlength="20" autocomplete="given-name"></label>
       <button class="primary" id="h-go"></button>
@@ -217,6 +221,7 @@ details{box-shadow:none}
       <button class="primary big alt" id="con-open" aria-expanded="false"></button>
       <div id="con-panel" class="hide">
         <ul id="clist"></ul>
+        <img class="hero small" id="c-hero" src="welcome.jpg" alt="" width="960" height="540" loading="lazy">
         <div class="note" id="c-empty"></div>
       </div>
       <button class="primary big alt" id="m-open"></button>
@@ -898,6 +903,7 @@ function paintU(){
     li.appendChild(b);li.appendChild(cb);li.appendChild(r);ul.appendChild(li);
   });
   if($("c-empty").textContent!==t("dup"))$("c-empty").textContent=U.contacts.length?"":t("cempty");
+  $("c-hero").classList.toggle("hide",U.contacts.length>0);
   var rq=$("reqs");rq.textContent="";
   Object.keys(U.reqs).forEach(function(a){
     var q=U.reqs[a],li=document.createElement("li"),tx=document.createElement("div"),cd=document.createElement("div"),row=document.createElement("div"),y=document.createElement("button"),n=document.createElement("button");
