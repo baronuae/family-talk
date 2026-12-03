@@ -1,6 +1,8 @@
 /* Over: shows "is calling you" notifications, also when the app is closed, and reopens the app when one is tapped. */
 self.addEventListener("install",function(){self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(self.clients.claim())});
+/* a fetch handler is needed for some browsers to offer "Install app"; requests go to the network unchanged */
+self.addEventListener("fetch",function(e){});
 self.addEventListener("push",function(e){
   var d={};try{d=e.data?e.data.json():{}}catch(x){}
   e.waitUntil(caches.open("over-meta").then(function(c){return c.match("meta")}).then(function(r){return r?r.json():{}}).catch(function(){return {}}).then(function(m){
