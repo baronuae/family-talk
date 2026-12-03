@@ -32,6 +32,49 @@ input{background:var(--panel);border:1px solid var(--line);border-radius:12px;pa
 .note{font-size:13px;color:var(--mute)}
 .err{color:#ffb4b4;font-size:14px;min-height:1.2em}
 
+/* home + chat */
+#home{padding:18px 16px 28px;max-width:480px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px;overflow:auto}
+#home p{color:var(--mute);margin:0;line-height:1.5}
+#h-start,#h-main{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.lbl{font-size:13px;color:var(--mute)}
+.code{font:600 24px ui-monospace,Consolas,monospace;letter-spacing:1px;direction:ltr;text-align:start;user-select:all}
+#home h2{font-size:16px;margin:6px 0 0;font-weight:650}
+#clist,#reqs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#clist li{display:flex;gap:8px;align-items:stretch}
+.cbtn{flex:1;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:17px;cursor:pointer;text-align:start;min-height:54px}
+.cbtn .dot{width:10px;height:10px}
+.cbtn small{color:var(--mute);font-size:13px;margin-inline-start:auto}
+.cbtn.talk{border-color:var(--live)}
+.rm{border:1px solid var(--line);background:transparent;border-radius:14px;padding:0 12px;color:var(--mute);cursor:pointer;font-size:14px;min-width:44px}
+.req{background:#20454b;border:1px solid var(--go);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.req .row{justify-content:flex-start}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+details summary{cursor:pointer;font-size:16px;font-weight:600}
+details>div{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.wide{width:100%}
+#chat{flex:1;display:flex;flex-direction:column;min-height:0}
+#c-status{padding:10px 16px;font-size:16px;display:flex;gap:8px;align-items:center;font-weight:600}
+#c-status small{font-weight:400;color:var(--mute);font-size:13px}
+#c-msgs{flex:1;min-height:60px;overflow:auto;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:82%;padding:8px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:16px;line-height:1.4;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+.m.me{align-self:flex-end;background:#24505a}
+.m small{display:block;color:var(--mute);font-size:11px;margin-top:3px}
+.m img,.m video{max-width:100%;max-height:260px;border-radius:10px;display:block}
+.m audio{max-width:100%}
+.m a{color:var(--go)}
+#c-compose{display:flex;gap:8px;padding:8px 12px;border-top:1px solid var(--line);align-items:center}
+#c-text{flex:1;min-width:0;padding:12px}
+#c-att,#c-send{min-width:48px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:18px}
+#c-send{background:var(--go);color:var(--goink);border:0;font-weight:650;padding:0 14px;font-size:15px}
+.badge{background:var(--live);color:#fff;border-radius:999px;font-size:12px;padding:1px 7px;font-weight:650}
+#c-videos{max-height:38vh;min-height:0;display:grid;gap:6px;padding:8px 12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));align-content:start;overflow:auto}
+#c-controls{padding:8px 16px 14px;display:flex;flex-direction:column;align-items:center;gap:14px;border-top:1px solid var(--line)}
+#c-ptt{font-size:16px!important;width:min(34vw,128px);height:min(34vw,128px);border-radius:50%;border:6px solid #00000033;background:var(--go);color:var(--goink);font-size:20px;font-weight:700;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;line-height:1.25}
+#c-ptt.live{background:var(--live);color:#fff;transform:scale(1.06)}
+#c-ptt small{display:block;font-weight:500;font-size:13px;opacity:.85}
+#c-who{min-height:1.4em;font-size:15px;color:var(--live);font-weight:600;text-align:center}
+
 /* room */
 #room{flex:1;display:flex;flex-direction:column;min-height:0}
 #status{padding:8px 16px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
@@ -70,11 +113,62 @@ input{background:var(--panel);border:1px solid var(--line);border-radius:12px;pa
 <body>
 <header>
   <h1 id="t-title">Family Talk</h1>
+  <button class="chip hide" id="back"></button>
   <button class="chip hide" id="leave"></button>
   <button class="chip" id="lang" aria-label="Language">العربية</button>
 </header>
 <main>
-  <section id="join">
+  <section id="home">
+    <div id="h-start">
+      <p id="t-hintro"></p>
+      <label><span id="t-hname"></span><input id="h-name" maxlength="20" autocomplete="given-name"></label>
+      <button class="primary" id="h-go"></button>
+      <div class="err" id="h-err" role="alert"></div>
+    </div>
+    <div id="h-main" class="hide">
+      <div class="card">
+        <div class="lbl" id="t-mycode"></div>
+        <div class="code" id="mycode"></div>
+        <div class="row" style="justify-content:flex-start"><button class="tog" id="share"></button><button class="tog" id="copy"></button></div>
+        <div class="note" id="t-codeinfo"></div>
+      </div>
+      <ul id="reqs"></ul>
+      <h2 id="t-contacts"></h2>
+      <ul id="clist"></ul>
+      <div class="note" id="c-empty"></div>
+      <details id="addbox"><summary id="t-add"></summary><div>
+        <label><span id="t-aname"></span><input id="a-name" maxlength="20"></label>
+        <label><span id="t-acode"></span><input id="a-code" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" dir="ltr"></label>
+        <button class="primary" id="a-go"></button>
+        <div class="err" id="a-err" role="alert"></div>
+      </div></details>
+      <button class="tog wide" id="toroom"></button>
+    </div>
+  </section>
+
+  <section id="chat" class="hide">
+    <div id="c-status"><span class="dot" id="c-dot"></span><span id="c-name"></span><small id="c-on"></small></div>
+    <div id="c-videos"></div>
+    <div id="c-msgs" aria-live="polite"></div>
+    <div id="c-compose">
+      <button id="c-att" type="button">📎</button>
+      <input id="c-file" type="file" class="hide" multiple>
+      <input id="c-text" maxlength="2000" autocomplete="off">
+      <button id="c-send" type="button"></button>
+    </div>
+    <div id="c-controls">
+      <div id="c-who" aria-live="polite"></div>
+      <button id="c-ptt"><span id="t-cptt"></span><small id="t-cptt2"></small></button>
+      <div class="row">
+        <button class="tog" id="c-ring"></button>
+        <button class="tog" id="c-open" aria-pressed="false"></button>
+        <button class="tog" id="c-cam" aria-pressed="false"></button>
+        <button class="tog hide" id="c-flip"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="hide">
     <p id="t-intro"></p>
     <label><span id="t-name"></span><input id="name" maxlength="20" autocomplete="given-name"></label>
     <label><span id="t-code"></span><input id="code" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
@@ -113,8 +207,10 @@ input{background:var(--panel);border:1px solid var(--line);border-radius:12px;pa
 "use strict";
 var MAX=8;
 var T={
- en:{title:"Family Talk",intro:"A private walkie-talkie and video room for the family. Everyone types the same family code.",name:"Your name",code:"Family code",codehelp:"Choose one code for the whole family (8 letters or more) and share it only with them. Anyone who knows the code can join.",go:"Join the family room",leave:"Leave",ptt:"Hold to talk",ptt2:"everyone hears you",live:"Talking…",live2:"release to stop",open:"Open mic",cam:"Video",flip:"Flip camera",alone:"Nobody else is here yet. Family members need to open the app and type the same code to hear you.",conn:"Connecting…",online:"Connected",people:"in the room",off:"Connection lost. Trying again…",full:"The room is full (8 people).",needname:"Type your name.",needcode:"The family code needs 8 letters or more.",nomic:"The microphone is blocked. Allow it for this page in the browser settings, then try again.",nocam:"The camera is blocked or busy.",nolib:"Could not load the app. Check the internet and reload.",talking:" is talking",you:"You",lang:"العربية",call:"Call the family",calling:"Ringing… tap to cancel",incoming:" is calling the family",answer:"Answer",dismiss:"Not now",noone:"Nobody else is in the room to call.",ntitle:"Family Talk"},
- ar:{title:"حديث العائلة",intro:"غرفة خاصة للعائلة: لاسلكي ومكالمة فيديو. الجميع يكتب نفس رمز العائلة.",name:"اسمك",code:"رمز العائلة",codehelp:"اختر رمزاً واحداً لكل العائلة (٨ أحرف أو أكثر) وشاركه معهم فقط. كل من يعرف الرمز يستطيع الدخول.",go:"ادخل غرفة العائلة",leave:"خروج",ptt:"اضغط وتكلم",ptt2:"الجميع يسمعك",live:"تتكلم الآن…",live2:"ارفع إصبعك للتوقف",open:"ميكروفون مفتوح",cam:"فيديو",flip:"تبديل الكاميرا",alone:"لا يوجد أحد غيرك الآن. يجب أن يفتح أفراد العائلة التطبيق ويكتبوا نفس الرمز ليسمعوك.",conn:"جارٍ الاتصال…",online:"متصل",people:"في الغرفة",off:"انقطع الاتصال. نحاول مرة أخرى…",full:"الغرفة ممتلئة (٨ أشخاص).",needname:"اكتب اسمك.",needcode:"رمز العائلة يحتاج ٨ أحرف أو أكثر.",nomic:"الميكروفون محظور. اسمح به لهذه الصفحة من إعدادات المتصفح ثم حاول مرة أخرى.",nocam:"الكاميرا محظورة أو مشغولة.",nolib:"تعذر تحميل التطبيق. تحقق من الإنترنت وأعد التحميل.",talking:" يتكلم",you:"أنت",lang:"English",call:"اتصل بالعائلة",calling:"يرن… اضغط للإلغاء",incoming:" يتصل بالعائلة",answer:"رد",dismiss:"ليس الآن",noone:"لا يوجد أحد غيرك في الغرفة للاتصال به.",ntitle:"حديث العائلة"}
+ en:{title:"Family Talk",intro:"A private walkie-talkie and video room for the family. Everyone types the same family code.",name:"Your name",code:"Family code",codehelp:"Choose one code for the whole family (8 letters or more) and share it only with them. Anyone who knows the code can join.",go:"Join the family room",leave:"Leave",ptt:"Hold to talk",ptt2:"everyone hears you",live:"Talking…",live2:"release to stop",open:"Open mic",cam:"Video",flip:"Flip camera",alone:"Nobody else is here yet. Family members need to open the app and type the same code to hear you.",conn:"Connecting…",online:"Connected",people:"in the room",off:"Connection lost. Trying again…",full:"The room is full (8 people).",needname:"Type your name.",needcode:"The family code needs 8 letters or more.",nomic:"The microphone is blocked. Allow it for this page in the browser settings, then try again.",nocam:"The camera is blocked or busy.",nolib:"Could not load the app. Check the internet and reload.",talking:" is talking",you:"You",lang:"العربية",call:"Call the family",calling:"Ringing… tap to cancel",incoming:" is calling the family",answer:"Answer",dismiss:"Not now",noone:"Nobody else is in the room to call.",ntitle:"Family Talk",
+  hintro:"A private walkie-talkie and video app for family and friends. Your contacts are saved only on this phone. Nobody else can see them.",hname:"Your name",hgo:"Go online",mycode:"Your code",codeinfo:"Give your code only to people you want to talk to. Only people you added to your contacts can call you.",share:"Send my invite",copy:"Copy code",copied:"Copied",contacts:"My contacts",cempty:"No contacts yet. Send your invite, or add a contact with their code.",add:"Add a contact",aname:"Their name",acode:"Their code",ago:"Add",badcode:"That code is not valid. It has 12 letters and numbers.",selfcode:"That is your own code.",toroom:"Family room (group)",back:"Back",on:"online",offl:"offline",reqtext:" wants to add you to contacts",invtext:"Add this contact?",accept:"Add",ignore:"Ignore",callc:"Call",incomingc:" is calling you",coff:" is offline. They need to open the app.",remove:"Remove",sure:"Remove?",invite:"Add me on Family Talk: ",dup:"Family Talk is already open in another tab or device with this code.",cptt2:"only this contact hears you",msgph:"Message",send:"Send",attach:"Send a photo, video or file",toobig:"The file is too big (50 MB at most).",later:"will be sent when they are online",nostore:"Messages and files are not saved. They disappear when you close the app.",fileoff:"Photos, videos and files can be sent only while the contact is online.",sending:"sending…",filegone:"(file is no longer on this phone)",save:"Save"},
+ ar:{title:"حديث العائلة",intro:"غرفة خاصة للعائلة: لاسلكي ومكالمة فيديو. الجميع يكتب نفس رمز العائلة.",name:"اسمك",code:"رمز العائلة",codehelp:"اختر رمزاً واحداً لكل العائلة (٨ أحرف أو أكثر) وشاركه معهم فقط. كل من يعرف الرمز يستطيع الدخول.",go:"ادخل غرفة العائلة",leave:"خروج",ptt:"اضغط وتكلم",ptt2:"الجميع يسمعك",live:"تتكلم الآن…",live2:"ارفع إصبعك للتوقف",open:"ميكروفون مفتوح",cam:"فيديو",flip:"تبديل الكاميرا",alone:"لا يوجد أحد غيرك الآن. يجب أن يفتح أفراد العائلة التطبيق ويكتبوا نفس الرمز ليسمعوك.",conn:"جارٍ الاتصال…",online:"متصل",people:"في الغرفة",off:"انقطع الاتصال. نحاول مرة أخرى…",full:"الغرفة ممتلئة (٨ أشخاص).",needname:"اكتب اسمك.",needcode:"رمز العائلة يحتاج ٨ أحرف أو أكثر.",nomic:"الميكروفون محظور. اسمح به لهذه الصفحة من إعدادات المتصفح ثم حاول مرة أخرى.",nocam:"الكاميرا محظورة أو مشغولة.",nolib:"تعذر تحميل التطبيق. تحقق من الإنترنت وأعد التحميل.",talking:" يتكلم",you:"أنت",lang:"English",call:"اتصل بالعائلة",calling:"يرن… اضغط للإلغاء",incoming:" يتصل بالعائلة",answer:"رد",dismiss:"ليس الآن",noone:"لا يوجد أحد غيرك في الغرفة للاتصال به.",ntitle:"حديث العائلة",
+  hintro:"تطبيق خاص للعائلة والأصدقاء: لاسلكي ومكالمة فيديو. جهات اتصالك محفوظة في هذا الجوال فقط ولا يراها أحد غيرك.",hname:"اسمك",hgo:"اتصل الآن",mycode:"رمزك",codeinfo:"أعطِ رمزك فقط لمن تريد التحدث معه. لا يستطيع الاتصال بك إلا من أضفته إلى جهات اتصالك.",share:"أرسل دعوتي",copy:"انسخ الرمز",copied:"تم النسخ",contacts:"جهات اتصالي",cempty:"لا توجد جهات اتصال بعد. أرسل دعوتك أو أضف جهة اتصال برمزها.",add:"إضافة جهة اتصال",aname:"الاسم",acode:"الرمز",ago:"إضافة",badcode:"الرمز غير صحيح. الرمز ١٢ حرفاً ورقماً.",selfcode:"هذا رمزك أنت.",toroom:"غرفة العائلة (مجموعة)",back:"رجوع",on:"متصل",offl:"غير متصل",reqtext:" يريد إضافتك إلى جهات الاتصال",invtext:"إضافة جهة الاتصال هذه؟",accept:"إضافة",ignore:"تجاهل",callc:"اتصال",incomingc:" يتصل بك",coff:" غير متصل. يجب أن يفتح التطبيق.",remove:"حذف",sure:"حذف؟",invite:"أضفني في حديث العائلة: ",dup:"حديث العائلة مفتوح بهذا الرمز في تبويب أو جهاز آخر.",cptt2:"جهة الاتصال هذه فقط تسمعك",msgph:"رسالة",send:"إرسال",attach:"أرسل صورة أو فيديو أو ملف",toobig:"الملف كبير جداً (الحد ٥٠ ميجابايت).",later:"سترسل عندما يتصل",nostore:"الرسائل والملفات لا تُحفظ. تختفي عند إغلاق التطبيق.",fileoff:"الصور والفيديو والملفات ترسل فقط عندما تكون جهة الاتصال متصلة.",sending:"جارٍ الإرسال…",filegone:"(الملف لم يعد في هذا الجوال)",save:"حفظ"}
 };
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var lang=store.get("ft.lang")||((navigator.language||"").indexOf("ar")===0?"ar":"en");
@@ -129,6 +225,7 @@ function paint(){
   $("go").textContent=t("go");$("leave").textContent=t("leave");$("lang").textContent=t("lang");
   $("open").textContent=t("open");$("cam").textContent=t("cam");$("flip").textContent=t("flip");
   $("ans").textContent=t("answer");$("dis").textContent=t("dismiss");paintRing();
+  if(typeof paintU==="function")paintU();
   $("empty").textContent=t("alone");paintPtt();paintPeople();paintStatus();
 }
 function paintPtt(){var live=st.talking||st.open;$("ptt").classList.toggle("live",live);$("t-ptt").textContent=live?t("live"):t("ptt");$("t-ptt2").textContent=st.open?"":(live?t("live2"):t("ptt2"))}
@@ -170,7 +267,7 @@ function join(){
     return hashCode(code);
   }).then(function(h){
     st.prefix="ft-"+h+"-";st.joined=true;
-    $("join").classList.add("hide");$("room").classList.remove("hide");$("leave").classList.remove("hide");
+    $("join").classList.add("hide");$("room").classList.remove("hide");$("leave").classList.remove("hide");$("back").classList.add("hide");
     st.status="conn";paintPeople();claim(0);keepAwake();
   }).catch(function(e){$("go").disabled=false;$("err").textContent=(e&&e.name&&/NotAllowed|NotFound|Security|NotReadable/.test(e.name))?t("nomic"):String(e&&e.message||e)});
 }
@@ -278,7 +375,7 @@ function ringOut(){
 }
 function ringOutStop(){if(!st.ringing)return;st.ringing=false;clearTimeout(st.ringT);send({k:"ring",on:false});stopTone();paintRing()}
 function ringIn(id){
-  if(st.ringing)return; /* I am already calling everyone */
+  if(st.ringing||U.ringIn)return; /* I am already calling everyone, or a contact is ringing me */
   st.ringFrom=id;var name=(st.peers[id]&&st.peers[id].name)||"";
   $("inc-t").textContent=name+t("incoming");$("inc").classList.remove("hide");tone("in");
   clearTimeout(st.ringT);st.ringT=setTimeout(ringInStop,45000);
@@ -324,7 +421,7 @@ function leave(){
   try{st.peer&&st.peer.destroy()}catch(e){}st.peer=null;
   if(st.mic)st.mic.getTracks().forEach(function(tr){tr.stop()});st.mic=null;st.open=false;$("open").setAttribute("aria-pressed","false");
   try{st.wake&&st.wake.release()}catch(e){}
-  $("room").classList.add("hide");$("join").classList.remove("hide");$("leave").classList.add("hide");$("go").disabled=false;paintPtt();
+  $("room").classList.add("hide");$("home").classList.remove("hide");$("leave").classList.add("hide");$("go").disabled=false;paintPtt();
 }
 window.addEventListener("pagehide",function(){try{st.peer&&st.peer.destroy()}catch(e){}});
 
@@ -341,10 +438,322 @@ ptt.addEventListener("keydown",function(e){if((e.key===" "||e.key==="Enter")&&!e
 ptt.addEventListener("keyup",function(e){if((e.key===" "||e.key==="Enter")&&!st.open){e.preventDefault();talk(false)}});
 $("open").addEventListener("click",function(){setOpen(!st.open)});
 $("ring").addEventListener("click",function(){if(st.ringing)ringOutStop();else ringOut()});
-$("ans").addEventListener("click",answer);
-$("dis").addEventListener("click",ringInStop);
+$("ans").addEventListener("click",function(){if(U.ringIn)answerU();else answer()});
+$("dis").addEventListener("click",function(){if(U.ringIn)ringInStopU();else ringInStop()});
 $("cam").addEventListener("click",function(){if(st.cam)camOff();else camOn()});
 $("flip").addEventListener("click",function(){st.facing=st.facing==="user"?"environment":"user";if(st.cam){st.cam.getTracks().forEach(function(tr){tr.stop()});st.cam=null;camOn()}});
+
+/* =====================================================================
+   Personal contacts: each phone has its own key and code. Contacts are
+   stored only in this browser. A link is trusted only after the other
+   side proves, with a signature, that it owns the code it claims.
+   ===================================================================== */
+var AB="abcdefghijkmnpqrstuvwxyz23456789";
+var U={hist:{},unread:{},rx:{},name:"",addr:"",keys:null,pubB64:"",peer:null,mic:null,online:false,contacts:[],links:{},pending:{},reqs:{},ignored:{},cur:null,talking:false,open:false,cam:null,facing:"user",ringOut:null,ringIn:null,ringT:null,timer:null,rmAsk:null};
+function b64(buf){var s="",u=new Uint8Array(buf);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function unb64(x){var s=atob(x),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function addrOf(raw){return crypto.subtle.digest("SHA-256",raw).then(function(h){var u=new Uint8Array(h),bits="",out="";for(var i=0;i<8;i++)bits+=("0000000"+u[i].toString(2)).slice(-8);for(var j=0;j<12;j++)out+=AB[parseInt(bits.substr(j*5,5),2)];return out})}
+function fmt(a){return a.slice(0,4)+"-"+a.slice(4,8)+"-"+a.slice(8,12)}
+function clean(x){return String(x||"").toLowerCase().split("").filter(function(ch){return AB.indexOf(ch)>=0}).join("")}
+var EC={name:"ECDSA",namedCurve:"P-256"},SIG={name:"ECDSA",hash:"SHA-256"};
+function loadIdentity(){
+  var saved=null;try{saved=JSON.parse(store.get("ft.key")||"null")}catch(e){}
+  var p=saved?Promise.all([crypto.subtle.importKey("jwk",saved.priv,EC,true,["sign"]),crypto.subtle.importKey("jwk",saved.pub,EC,true,["verify"])]).then(function(k){return {privateKey:k[0],publicKey:k[1]}})
+    :crypto.subtle.generateKey(EC,true,["sign","verify"]).then(function(k){return Promise.all([crypto.subtle.exportKey("jwk",k.privateKey),crypto.subtle.exportKey("jwk",k.publicKey)]).then(function(j){store.set("ft.key",JSON.stringify({priv:j[0],pub:j[1]}));return k})});
+  return p.then(function(k){U.keys=k;return crypto.subtle.exportKey("raw",k.publicKey)}).then(function(raw){U.pubB64=b64(raw);return addrOf(raw)}).then(function(a){U.addr=a});
+}
+function signFor(nonce,them){return crypto.subtle.sign(SIG,U.keys.privateKey,new TextEncoder().encode("ft1|"+nonce+"|"+U.addr+"|"+them)).then(b64)}
+function loadContacts(){try{U.contacts=(JSON.parse(store.get("ft.contacts")||"[]")||[]).filter(function(c){return c&&clean(c.a).length===12})}catch(e){U.contacts=[]}}
+function saveContacts(){store.set("ft.contacts",JSON.stringify(U.contacts))}
+function contact(a){for(var i=0;i<U.contacts.length;i++)if(U.contacts[i].a===a)return U.contacts[i];return null}
+function cname(a){var c=contact(a);return c?c.name:""}
+function linked(a){var L=U.links[a];return !!(L&&L.cs&&L.cs.ok&&L.cs.c.open)}
+function sendU(a,m){var L=U.links[a];if(L&&L.cs&&L.cs.ok&&L.cs.c.open){try{L.cs.c.send(m)}catch(e){}}}
+
+function goOnline(){
+  var name=$("h-name").value.trim();$("h-err").textContent="";
+  if(!name){$("h-err").textContent=t("needname");return}
+  if(typeof Peer==="undefined"){$("h-err").textContent=t("nolib");return}
+  $("h-go").disabled=true;wakeAudio();
+  try{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(s){
+    U.mic=s;s.getAudioTracks().forEach(function(tr){tr.enabled=false});U.name=name;store.set("ft.name",name);$("name").value=name;
+    $("h-start").classList.add("hide");$("h-main").classList.remove("hide");paintU();startPeerU();keepAwake();takeInvite();
+  }).catch(function(e){$("h-go").disabled=false;$("h-err").textContent=(e&&e.name&&/NotAllowed|NotFound|Security|NotReadable/.test(e.name))?t("nomic"):String(e&&e.message||e)});
+}
+function startPeerU(){
+  var p=new Peer("ftu-"+U.addr,peerOpts()),opened=false;U.peer=p;
+  p.on("open",function(){opened=true;U.online=true;paintU();sweepU();clearInterval(U.timer);U.timer=setInterval(sweepU,6000)});
+  p.on("connection",function(c){wireU(c,false)});
+  p.on("call",onCallU);
+  p.on("disconnected",function(){U.online=false;paintU();setTimeout(function(){if(U.peer===p&&p.disconnected&&!p.destroyed)p.reconnect()},2000)});
+  p.on("error",function(e){
+    if(e.type==="peer-unavailable")return;
+    if(e.type==="unavailable-id"&&!opened){$("c-empty").textContent=t("dup");p.destroy();setTimeout(function(){if(U.peer===p)startPeerU()},15000);return}
+    if(!opened){p.destroy();setTimeout(function(){if(U.peer===p)startPeerU()},4000)}
+  });
+}
+function sweepU(){
+  var p=U.peer;if(!p||p.destroyed)return;if(p.disconnected){return}
+  if(!U.online){U.online=true;paintU()}
+  var now=Date.now();
+  U.contacts.forEach(function(ct){
+    var a=ct.a;if(linked(a)){healU(a,now);return}
+    var pd=U.pending[a];if(pd){if(now-pd.t<7000)return;try{pd.c.close()}catch(x){}delete U.pending[a]}
+    var c=p.connect("ftu-"+a,{reliable:true});U.pending[a]={c:c,t:now};wireU(c,true);
+  });
+}
+function healU(a,now){
+  if(U.addr<a)return;var L=U.links[a],pc=L.audio&&L.audio.peerConnection,state=pc?pc.iceConnectionState:"none";
+  var bad=!L.audio||state==="failed"||state==="closed"||(!L.heard&&now-(L.at||0)>7000)||(state==="disconnected"&&now-(L.at||0)>7000);
+  if(!bad)return;try{L.audio&&L.audio.close()}catch(x){}L.audio=null;callAudioU(a);
+}
+function wireU(c,mine){
+  var a=clean(String(c.peer).slice(4));
+  var cs={c:c,mine:mine,nonce:b64(crypto.getRandomValues(new Uint8Array(16))),pub:null,ok:false,name:"",q:Promise.resolve()};
+  if(String(c.peer).indexOf("ftu-")!==0||a.length!==12||a===U.addr){try{c.close()}catch(e){}return}
+  c.on("open",function(){c.send({k:"hi",pub:U.pubB64,nonce:cs.nonce,name:U.name})});
+  c.on("data",function(m){cs.q=cs.q.then(function(){return onMsgU(a,cs,m)}).catch(function(){})});
+  var gone=function(){if(U.pending[a]&&U.pending[a].c===c)delete U.pending[a];var L=U.links[a];if(L&&L.cs===cs)dropU(a)};
+  c.on("close",gone);c.on("error",gone);
+}
+function onMsgU(a,cs,m){
+  if(!m||typeof m!=="object")return;
+  if(m.k==="hi"&&!cs.pub){
+    var raw=unb64(String(m.pub||""));
+    return addrOf(raw).then(function(x){
+      if(x!==a){cs.c.close();return}
+      return crypto.subtle.importKey("raw",raw,EC,true,["verify"]).then(function(k){cs.pub=k;cs.name=String(m.name||"").slice(0,20);return signFor(String(m.nonce||""),a)}).then(function(sig){cs.c.send({k:"proof",sig:sig})});
+    });
+  }
+  if(m.k==="proof"&&cs.pub&&!cs.ok){
+    return crypto.subtle.verify(SIG,cs.pub,unb64(String(m.sig||"")),new TextEncoder().encode("ft1|"+cs.nonce+"|"+a+"|"+U.addr)).then(function(ok){if(!ok){cs.c.close();return}cs.ok=true;adoptU(a,cs)});
+  }
+  var L=U.links[a];if(!cs.ok||!L||L.cs!==cs||!contact(a))return; /* everything below: proven contacts only */
+  if(m.k==="talk"){var was=L.talking;L.talking=!!m.on;if(L.talking&&!was)beep(660,.07);paintU()}
+  else if(m.k==="ring"){if(m.on){if(U.ringOut===a){ringOutStopU(true);setOpenU(true)}else ringInU(a)}else if(U.ringIn===a)ringInStopU()}
+  else if(m.k==="answer"){if(U.ringOut===a){ringOutStopU(true);setOpenU(true)}}
+  else if(m.k==="camoff"){L.vStream=null;dropTileU(a)}
+  else if(m.k==="msg"){var tx=String(m.text||"").slice(0,4000);if(tx){pushMsg(a,{me:false,t:tx,ts:Date.now()});beep(700,.05);notify(cname(a)+": "+tx.slice(0,80))}}
+  else if(m.k==="fs"){
+    var size=+m.size||0,n=+m.n||0,id=String(m.id||"").slice(0,24);
+    if(!id||size<=0||size>MAXF||n<1||n>Math.ceil(MAXF/CH)+1||Object.keys(U.rx).filter(function(k){return k.indexOf(a+"|")===0}).length>=4)return;
+    U.rx[a+"|"+id]={name:String(m.name||"file").slice(0,120),type:String(m.type||"").slice(0,80),size:size,n:n,parts:[],got:0,bytes:0};
+  }
+  else if(m.k==="fc"){
+    var r=U.rx[a+"|"+String(m.id||"")],i=+m.i;if(!r||!(i>=0&&i<r.n)||r.parts[i]||!m.d)return;
+    var d=m.d instanceof ArrayBuffer?m.d:(m.d.buffer?m.d.buffer.slice(m.d.byteOffset,m.d.byteOffset+m.d.byteLength):null);if(!d)return;
+    r.bytes+=d.byteLength;if(r.bytes>r.size+CH){delete U.rx[a+"|"+m.id];return}
+    r.parts[i]=d;r.got++;
+    if(r.got===r.n){delete U.rx[a+"|"+m.id];var blob=new Blob(r.parts,{type:safeType(r.type)});pushMsg(a,{me:false,ts:Date.now(),f:{name:r.name,type:safeType(r.type),size:blob.size,url:URL.createObjectURL(blob)}});beep(700,.05);notify(cname(a)+": "+r.name)}
+  }
+}
+/* ---- messages, photos, videos and files (kept on this phone only) ---- */
+var MAXF=50*1024*1024,CH=60000;
+function safeType(x){x=String(x||"");return /^(image\/(png|jpeg|gif|webp)|video\/(mp4|webm|quicktime|3gpp)|audio\/[a-z0-9.+-]+|application\/pdf)$/i.test(x)?x:"application/octet-stream"}
+function hist(a){return U.hist[a]||(U.hist[a]=[])} /* memory only: nothing is written to the phone or to any server */
+function histSave(a){var h=hist(a);if(h.length>300)h.splice(0,h.length-300)}
+function pushMsg(a,item){hist(a).push(item);histSave(a);if(U.cur===a&&!document.hidden)renderMsgs();else{U.unread[a]=(U.unread[a]||0)+1;if(U.cur===a)renderMsgs();paintU()}}
+function clock(ts){var d=new Date(ts);return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function renderMsgs(){
+  var box=$("c-msgs");box.textContent="";if(!U.cur)return;
+  var ns=document.createElement("div");ns.className="note";ns.style.textAlign="center";ns.textContent=t("nostore");box.appendChild(ns);
+  hist(U.cur).slice(-200).forEach(function(x){
+    var d=document.createElement("div");d.className="m"+(x.me?" me":"");
+    if(x.f){
+      if(x.f.url&&/^image\//.test(x.f.type)){var im=document.createElement("img");im.src=x.f.url;im.alt=x.f.name;d.appendChild(im)}
+      else if(x.f.url&&/^video\//.test(x.f.type)){var v=document.createElement("video");v.src=x.f.url;v.controls=true;v.playsInline=true;v.preload="metadata";d.appendChild(v)}
+      else if(x.f.url&&/^audio\//.test(x.f.type)){var au=document.createElement("audio");au.src=x.f.url;au.controls=true;d.appendChild(au)}
+      var ln=document.createElement(x.f.url?"a":"span");ln.textContent="📎 "+x.f.name+(x.f.url?"":" "+t("filegone"));if(x.f.url){ln.href=x.f.url;ln.download=x.f.name}d.appendChild(ln);
+    } else d.appendChild(document.createTextNode(x.t||""));
+    var sm=document.createElement("small");sm.textContent=clock(x.ts)+(x.p?" · "+t("later"):"")+(x.prog?" · "+t("sending")+" "+x.prog+"%":"");d.appendChild(sm);box.appendChild(d);
+  });
+  box.scrollTop=box.scrollHeight;
+}
+function sendText(){
+  var a=U.cur,tx=$("c-text").value.trim();if(!a||!tx)return;$("c-text").value="";
+  var on=linked(a);if(on)sendU(a,{k:"msg",text:tx});hist(a).push({me:true,t:tx,ts:Date.now(),p:!on});histSave(a);renderMsgs();
+}
+function flushU(a){var h=hist(a),ch=false;h.forEach(function(x){if(x.me&&x.p&&x.t){sendU(a,{k:"msg",text:x.t});x.p=false;ch=true}});if(ch){histSave(a);if(U.cur===a)renderMsgs()}}
+function sendFile(file){
+  var a=U.cur;if(!a||!file)return Promise.resolve();
+  if(!linked(a)){$("c-who").textContent=t("fileoff");setTimeout(paintChat,4000);return Promise.resolve()}
+  if(file.size>MAXF||file.size<=0){$("c-who").textContent=t("toobig");setTimeout(paintChat,4000);return Promise.resolve()}
+  var id=b64(crypto.getRandomValues(new Uint8Array(9))),n=Math.ceil(file.size/CH),L=U.links[a],cs=L.cs,i=0;
+  var item={me:true,ts:Date.now(),prog:1,f:{name:file.name.slice(0,120),type:safeType(file.type),size:file.size,url:URL.createObjectURL(file)}};
+  hist(a).push(item);renderMsgs();
+  cs.c.send({k:"fs",id:id,name:item.f.name,type:item.f.type,size:file.size,n:n});
+  function step(){
+    if(i>=n){item.prog=0;histSave(a);if(U.cur===a)renderMsgs();return}
+    if(!cs.c.open){item.prog=0;item.f.name+=" ✕";if(U.cur===a)renderMsgs();return}
+    var dc=cs.c.dataChannel;if(dc&&dc.bufferedAmount>2000000)return new Promise(function(r){setTimeout(r,60)}).then(step);
+    return file.slice(i*CH,(i+1)*CH).arrayBuffer().then(function(buf){cs.c.send({k:"fc",id:id,i:i,d:buf});i++;var pr=Math.max(1,Math.floor(i*100/n));if(pr!==item.prog&&pr<100&&i%8===0){item.prog=pr;if(U.cur===a)renderMsgs()}return step()});
+  }
+  return Promise.resolve().then(step).catch(function(){item.prog=0});
+}
+function adoptU(a,cs){
+  var L=U.links[a]||(U.links[a]={cs:null,audio:null,mic:null,heard:false,at:0,talking:false,vOut:null,vIn:null,vStream:null});
+  var old=L.cs;
+  if(old&&old!==cs&&old.ok&&old.c.open){
+    var iNew=cs.mine?U.addr:a,iOld=old.mine?U.addr:a;
+    if(iNew!==iOld&&iNew>iOld){try{cs.c.close()}catch(e){}return} /* keep the link started by the smaller code */
+    L.cs=cs;try{old.c.close()}catch(e){}
+  } else L.cs=cs;
+  delete U.pending[a];
+  if(contact(a)){delete U.reqs[a];if(U.addr>a)callAudioU(a);if(U.cur===a&&(U.talking||U.open))sendU(a,{k:"talk",on:true});flushU(a)}
+  else if(!U.ignored[a]){U.reqs[a]={name:cs.name,kind:"req"}}
+  else{try{cs.c.close()}catch(e){}return} /* ignored: do not stay connected */
+  paintU();
+}
+function dropU(a){
+  var L=U.links[a];if(!L)return;
+  ["audio","vOut","vIn"].forEach(function(k){try{L[k]&&L[k].close()}catch(x){}});
+  if(L.mic)L.mic.getTracks().forEach(function(tr){tr.stop()});
+  var el=$("ua-"+a);if(el)el.remove();dropTileU(a);delete U.links[a];if(U.reqs[a]&&U.reqs[a].kind==="req")delete U.reqs[a];
+  if(U.ringIn===a)ringInStopU();if(U.ringOut===a)ringOutStopU(true);
+  paintU();
+}
+/* voice: one private microphone copy per contact, so only the chosen contact hears */
+function micFor(a){var L=U.links[a];if(!L.mic){L.mic=U.mic.clone();L.mic.getAudioTracks().forEach(function(tr){tr.enabled=false})}return L.mic}
+function setMicU(a,on){var L=U.links[a];if(L&&L.mic)L.mic.getAudioTracks().forEach(function(tr){tr.enabled=on})}
+function callAudioU(a){var L=U.links[a];if(!L||L.audio)return;bindAudioU(a,U.peer.call("ftu-"+a,micFor(a),{metadata:{k:"audio"}}))}
+function bindAudioU(a,call){
+  var L=U.links[a];if(L.audio&&L.audio!==call){try{L.audio.close()}catch(x){}}L.audio=call;L.heard=false;L.at=Date.now();
+  call.on("stream",function(s){L.heard=true;var el=$("ua-"+a);if(!el){el=document.createElement("audio");el.id="ua-"+a;el.autoplay=true;el.playsInline=true;$("audios").appendChild(el)}el.srcObject=s;var p=el.play();if(p&&p.catch)p.catch(function(){})});
+  call.on("close",function(){if(U.links[a]&&U.links[a].audio===call)U.links[a].audio=null});call.on("error",function(){});
+}
+function onCallU(call){
+  var a=clean(String(call.peer).slice(4)),L=U.links[a],kind=call.metadata&&call.metadata.k;
+  if(!L||!L.cs||!L.cs.ok||!contact(a)){try{call.close()}catch(e){}return}
+  if(kind==="video"){L.vIn=call;call.answer();call.on("stream",function(s){L.vStream=s;if(U.cur===a)tileU(a,s,false)});call.on("close",function(){L.vStream=null;dropTileU(a)});call.on("error",function(){});return}
+  call.answer(micFor(a));bindAudioU(a,call);
+}
+function talkU(on){
+  if(!U.cur||U.talking===on)return;U.talking=on;var live=U.talking||U.open;setMicU(U.cur,live);sendU(U.cur,{k:"talk",on:live});
+  if(on){beep(880,.06);if(navigator.vibrate)navigator.vibrate(30)}else if(!U.open)beep(520,.09);paintChat();
+}
+function setOpenU(on){if(!U.cur)return;U.open=on;U.talking=false;setMicU(U.cur,on);sendU(U.cur,{k:"talk",on:on});beep(on?880:520,.07);paintChat()}
+/* ringing one contact */
+function ringOutU(){
+  var a=U.cur;if(!a)return;if(!linked(a)){$("c-who").textContent=cname(a)+t("coff");setTimeout(paintChat,3500);return}
+  U.ringOut=a;sendU(a,{k:"ring",on:true});tone("out");paintChat();clearTimeout(U.ringT);U.ringT=setTimeout(function(){ringOutStopU()},40000);
+}
+function ringOutStopU(quiet){var a=U.ringOut;if(!a)return;U.ringOut=null;clearTimeout(U.ringT);if(!quiet)sendU(a,{k:"ring",on:false});stopTone();paintChat()}
+function ringInU(a){
+  if(st.ringFrom)ringInStop();U.ringIn=a;$("inc-t").textContent=cname(a)+t("incomingc");$("inc").classList.remove("hide");tone("in");
+  clearTimeout(U.ringT);U.ringT=setTimeout(ringInStopU,45000);notify(cname(a)+t("incomingc"));
+}
+function ringInStopU(){U.ringIn=null;clearTimeout(U.ringT);$("inc").classList.add("hide");stopTone();unnotify()}
+function answerU(){var a=U.ringIn;ringInStopU();if(!a||!linked(a))return;sendU(a,{k:"answer"});if(st.joined)leave();openChat(a);setOpenU(true)}
+/* video with one contact */
+function tileU(id,stream,mine){
+  var tl=$("uv-"+id);if(!tl){tl=document.createElement("div");tl.className="tile"+(mine?" mine":"");tl.id="uv-"+id;var v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.muted=true;var sp=document.createElement("span");tl.appendChild(v);tl.appendChild(sp);$("c-videos").appendChild(tl)}
+  tl.querySelector("video").srcObject=stream;tl.querySelector("span").textContent=mine?t("you"):cname(id);var p=tl.querySelector("video").play();if(p&&p.catch)p.catch(function(){});
+}
+function dropTileU(id){var tl=$("uv-"+id);if(tl)tl.remove()}
+function camOnU(){
+  var a=U.cur;if(!a)return;
+  navigator.mediaDevices.getUserMedia({video:{facingMode:U.facing,width:{ideal:640},height:{ideal:480},frameRate:{ideal:20}}}).then(function(s){
+    if(U.cur!==a){s.getTracks().forEach(function(tr){tr.stop()});return}
+    U.cam=s;tileU("me",s,true);$("c-cam").setAttribute("aria-pressed","true");$("c-flip").classList.remove("hide");
+    var L=U.links[a];if(L&&linked(a)){try{L.vOut&&L.vOut.close()}catch(x){}L.vOut=U.peer.call("ftu-"+a,s,{metadata:{k:"video"}});L.vOut.on("error",function(){})}
+  }).catch(function(){$("c-who").textContent=t("nocam");setTimeout(paintChat,3000)});
+}
+function camOffU(){
+  if(U.cam)U.cam.getTracks().forEach(function(tr){tr.stop()});U.cam=null;dropTileU("me");
+  var L=U.cur&&U.links[U.cur];if(L){try{L.vOut&&L.vOut.close()}catch(x){}L.vOut=null}
+  if(U.cur)sendU(U.cur,{k:"camoff"});$("c-cam").setAttribute("aria-pressed","false");$("c-flip").classList.add("hide");
+}
+/* screens */
+function openChat(a){
+  if(U.cur&&U.cur!==a)closeChat(true);
+  U.cur=a;$("home").classList.add("hide");$("join").classList.add("hide");$("chat").classList.remove("hide");$("back").classList.remove("hide");
+  $("c-videos").textContent="";var L=U.links[a];if(L&&L.vStream)tileU(a,L.vStream,false);delete U.unread[a];renderMsgs();paintChat();
+}
+function closeChat(stay){
+  if(!U.cur)return;talkU(false);if(U.open)setOpenU(false);camOffU();ringOutStopU();dropTileU(U.cur);U.cur=null;
+  if(!stay){$("chat").classList.add("hide");$("home").classList.remove("hide");$("back").classList.add("hide");paintU()}
+}
+function paintChat(){
+  if(!U.cur)return;var a=U.cur,on=linked(a),L=U.links[a],live=U.talking||U.open;
+  $("c-name").textContent=cname(a);$("c-dot").classList.toggle("on",on);$("c-on").textContent=on?t("on"):t("offl");
+  $("c-ptt").classList.toggle("live",live);$("t-cptt").textContent=live?t("live"):t("ptt");$("t-cptt2").textContent=U.open?"":(live?t("live2"):t("cptt2"));
+  $("c-ring").textContent=U.ringOut?t("calling"):t("callc");$("c-ring").classList.toggle("calling",!!U.ringOut);
+  $("c-open").textContent=t("open");$("c-open").setAttribute("aria-pressed",String(U.open));$("c-cam").textContent=t("cam");$("c-flip").textContent=t("flip");
+  $("c-who").textContent=(L&&L.talking)?cname(a)+t("talking"):"";
+  $("c-text").placeholder=t("msgph");$("c-send").textContent=t("send");$("c-att").setAttribute("aria-label",t("attach"));$("c-att").title=t("attach");
+}
+function paintU(){
+  $("t-hintro").textContent=t("hintro");$("t-hname").textContent=t("hname");$("h-go").textContent=t("hgo");$("back").textContent=t("back");
+  $("t-mycode").textContent=t("mycode");$("mycode").textContent=U.addr?fmt(U.addr):"";$("share").textContent=t("share");$("copy").textContent=t("copy");$("t-codeinfo").textContent=t("codeinfo");
+  $("t-contacts").textContent=t("contacts");$("t-add").textContent=t("add");$("t-aname").textContent=t("aname");$("t-acode").textContent=t("acode");$("a-go").textContent=t("ago");$("toroom").textContent=t("toroom");
+  var ul=$("clist");ul.textContent="";
+  U.contacts.forEach(function(ct){
+    var li=document.createElement("li"),b=document.createElement("button"),d=document.createElement("span"),n=document.createElement("span"),sm=document.createElement("small"),r=document.createElement("button");
+    var on=linked(ct.a),L=U.links[ct.a];b.className="cbtn"+((L&&L.talking)?" talk":"");d.className="dot"+(on?" on":"");n.textContent=ct.name;sm.textContent=(L&&L.talking)?t("talking").trim():(on?t("on"):t("offl"));
+    b.appendChild(d);b.appendChild(n);if(U.unread[ct.a]){var bd=document.createElement("span");bd.className="badge";bd.textContent=U.unread[ct.a];b.appendChild(bd)}b.appendChild(sm);b.addEventListener("click",function(){openChat(ct.a)});
+    r.className="rm";r.textContent=U.rmAsk===ct.a?t("sure"):"×";r.setAttribute("aria-label",t("remove")+" "+ct.name);
+    r.addEventListener("click",function(){if(U.rmAsk===ct.a){removeContact(ct.a)}else{U.rmAsk=ct.a;paintU();setTimeout(function(){if(U.rmAsk===ct.a){U.rmAsk=null;paintU()}},4000)}});
+    li.appendChild(b);li.appendChild(r);ul.appendChild(li);
+  });
+  if($("c-empty").textContent!==t("dup"))$("c-empty").textContent=U.contacts.length?"":t("cempty");
+  var rq=$("reqs");rq.textContent="";
+  Object.keys(U.reqs).forEach(function(a){
+    var q=U.reqs[a],li=document.createElement("li"),tx=document.createElement("div"),cd=document.createElement("div"),row=document.createElement("div"),y=document.createElement("button"),n=document.createElement("button");
+    li.className="req";tx.textContent=q.kind==="invite"?(t("invtext")+" "+q.name):(q.name+t("reqtext"));cd.className="note";cd.textContent=fmt(a);cd.dir="ltr";
+    row.className="row";y.className="tog";y.textContent=t("accept");n.className="tog";n.textContent=t("ignore");
+    y.addEventListener("click",function(){addContact(a,q.name||fmt(a))});n.addEventListener("click",function(){U.ignored[a]=true;delete U.reqs[a];var L=U.links[a];if(L&&L.cs&&!contact(a)){try{L.cs.c.close()}catch(e){}}paintU()});
+    row.appendChild(y);row.appendChild(n);li.appendChild(tx);li.appendChild(cd);li.appendChild(row);rq.appendChild(li);
+  });
+  paintChat();
+}
+function addContact(a,name){
+  a=clean(a);name=String(name||"").trim().slice(0,20)||fmt(a);
+  if(a.length!==12)return t("badcode");if(a===U.addr)return t("selfcode");
+  var c=contact(a);if(c)c.name=name;else U.contacts.push({a:a,name:name});saveContacts();delete U.reqs[a];delete U.ignored[a];
+  if(linked(a)){if(U.addr>a)callAudioU(a);flushU(a)}else sweepU();
+  paintU();return "";
+}
+function removeContact(a){
+  if(U.cur===a)closeChat();delete U.hist[a];delete U.unread[a];U.contacts=U.contacts.filter(function(c){return c.a!==a});saveContacts();U.rmAsk=null;U.ignored[a]=true;
+  var L=U.links[a];if(L&&L.cs){try{L.cs.c.close()}catch(e){}}dropU(a);paintU();
+}
+function inviteLink(){return location.origin+location.pathname+"#add="+U.addr+"&n="+encodeURIComponent(U.name)}
+function takeInvite(){
+  var m=/[#&]add=([^&]+)/.exec(location.hash),n=/[#&]n=([^&]*)/.exec(location.hash);if(!m)return;
+  var a=clean(decodeURIComponent(m[1])),name="";try{name=decodeURIComponent(n?n[1]:"").slice(0,20)}catch(e){}
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  if(a.length===12&&a!==U.addr&&!contact(a)){U.reqs[a]={name:name||fmt(a),kind:"invite"};paintU()}
+}
+$("h-go").addEventListener("click",goOnline);
+$("h-name").addEventListener("keydown",function(e){if(e.key==="Enter")goOnline()});
+$("a-go").addEventListener("click",function(){var e=addContact($("a-code").value,$("a-name").value);$("a-err").textContent=e;if(!e){$("a-code").value="";$("a-name").value="";$("addbox").open=false}});
+$("copy").addEventListener("click",function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(fmt(U.addr)):Promise.reject()).then(function(){b.textContent=t("copied");setTimeout(paintU,1500)}).catch(function(){})});
+$("share").addEventListener("click",function(){var b=this,txt=t("invite")+inviteLink();if(navigator.share){navigator.share({text:txt}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){b.textContent=t("copied");setTimeout(paintU,1500)}).catch(function(){})}});
+$("toroom").addEventListener("click",function(){$("home").classList.add("hide");$("join").classList.remove("hide");$("back").classList.remove("hide")});
+$("back").addEventListener("click",function(){if(U.cur)closeChat();else{$("join").classList.add("hide");$("home").classList.remove("hide");$("back").classList.add("hide")}});
+var cp=$("c-ptt");
+cp.addEventListener("pointerdown",function(e){e.preventDefault();if(U.open)return;try{cp.setPointerCapture(e.pointerId)}catch(x){}talkU(true)});
+["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){cp.addEventListener(ev,function(){if(!U.open)talkU(false)})});
+cp.addEventListener("contextmenu",function(e){e.preventDefault()});
+cp.addEventListener("keydown",function(e){if((e.key===" "||e.key==="Enter")&&!e.repeat&&!U.open){e.preventDefault();talkU(true)}});
+cp.addEventListener("keyup",function(e){if((e.key===" "||e.key==="Enter")&&!U.open){e.preventDefault();talkU(false)}});
+$("c-send").addEventListener("click",sendText);
+$("c-text").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();sendText()}});
+$("c-att").addEventListener("click",function(){$("c-file").click()});
+$("c-file").addEventListener("change",function(){var fs=Array.prototype.slice.call(this.files||[],0,5);this.value="";fs.reduce(function(p,f){return p.then(function(){return sendFile(f)})},Promise.resolve())});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&U.cur){delete U.unread[U.cur];renderMsgs()}});
+$("c-ring").addEventListener("click",function(){if(U.ringOut)ringOutStopU();else ringOutU()});
+$("c-open").addEventListener("click",function(){setOpenU(!U.open)});
+$("c-cam").addEventListener("click",function(){if(U.cam)camOffU();else camOnU()});
+$("c-flip").addEventListener("click",function(){U.facing=U.facing==="user"?"environment":"user";if(U.cam){U.cam.getTracks().forEach(function(tr){tr.stop()});U.cam=null;camOnU()}});
+window.addEventListener("pagehide",function(){try{U.peer&&U.peer.destroy()}catch(e){}});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&U.peer){if(U.peer.disconnected&&!U.peer.destroyed)U.peer.reconnect();sweepU()}});
+try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("ft.h.")===0)localStorage.removeItem(k)})}catch(e){}
+loadContacts();$("h-name").value=store.get("ft.name")||"";
+loadIdentity().then(paintU).catch(function(e){$("h-err").textContent=String(e&&e.message||e)});
+window.__u=U;
+
 $("name").value=store.get("ft.name")||"";$("code").value=store.get("ft.code")||"";
 paint();
 window.__ft=st; /* for testing */
