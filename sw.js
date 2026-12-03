@@ -10,7 +10,10 @@ self.addEventListener("push",function(e){
     var name=String(known||"").slice(0,20)||(ar?"جهة اتصال":"A contact");
     var msg=d.t==="msg";
     var body=msg?(ar?name+" أرسل لك رسالة. افتح Over لقراءتها.":name+" sent you a message. Open Over to read it."):(ar?name+" يتصل بك. اضغط للرد.":name+" is calling you. Tap to answer.");
-    return self.registration.showNotification("Over",{body:body,tag:msg?"ft-msg":"ft-ring",renotify:true,requireInteraction:!msg,icon:"icon-192.png",badge:"icon-192.png",vibrate:msg?[200]:[350,150,350,150,500,150,350],data:{from:d.from||""}});
+    var note=function(){return self.registration.showNotification("Over",{body:body,tag:msg?"ft-msg":"ft-ring",renotify:true,requireInteraction:!msg,icon:"icon-192.png",badge:"icon-192.png",vibrate:msg?[200]:[350,150,350,150,500,150,350],data:{from:d.from||""}});};
+    if(msg||typeof d.from!=="string"||!known)return note();
+    /* remember the call so the app can list it as missed if it is not answered */
+    return caches.open("over-meta").then(function(c){return c.match("missed").then(function(r){return r?r.json():[]}).catch(function(){return []}).then(function(l){l=(Array.isArray(l)?l:[]).slice(-19);l.push({a:d.from,ts:Date.now()});return c.put("missed",new Response(JSON.stringify(l),{headers:{"content-type":"application/json"}}))})}).catch(function(){}).then(note);
   }));
 });
 self.addEventListener("notificationclick",function(e){
