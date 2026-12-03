@@ -55,6 +55,14 @@ input{background:var(--panel);border:1px solid var(--line);border-radius:12px;pa
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .tog{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 16px;font-size:15px;cursor:pointer;min-height:48px}
 .tog[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#inc{position:fixed;inset:0;background:rgba(8,24,27,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;z-index:20;padding:24px;text-align:center}
+#inc h2{font-size:26px;margin:0;font-weight:650}
+#inc .bell{width:110px;height:110px;border-radius:50%;background:var(--ok);display:grid;place-items:center;font-size:52px;animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.6)}100%{box-shadow:0 0 0 34px rgba(76,195,138,0)}}
+#inc .row button{min-width:130px;min-height:56px;border-radius:16px;border:0;font-size:18px;font-weight:650;cursor:pointer}
+#ans{background:var(--ok);color:#06281a}#dis{background:var(--panel);color:var(--ink);border:1px solid var(--line)!important}
+.tog.calling{background:var(--ok);color:#06281a;border-color:var(--ok)}
+@media (prefers-reduced-motion:reduce){#inc .bell{animation:none}}
 #who{min-height:1.4em;font-size:15px;color:var(--live);font-weight:600}
 @media (prefers-reduced-motion:reduce){#ptt{transition:none}}
 </style>
@@ -84,6 +92,7 @@ input{background:var(--panel);border:1px solid var(--line);border-radius:12px;pa
       <div id="who" aria-live="polite"></div>
       <button id="ptt"><span id="t-ptt"></span><small id="t-ptt2"></small></button>
       <div class="row">
+        <button class="tog" id="ring"></button>
         <button class="tog" id="open" aria-pressed="false"></button>
         <button class="tog" id="cam" aria-pressed="false"></button>
         <button class="tog hide" id="flip"></button>
@@ -91,6 +100,11 @@ input{background:var(--panel);border:1px solid var(--line);border-radius:12px;pa
     </div>
   </section>
 </main>
+<div id="inc" class="hide" role="alertdialog" aria-labelledby="inc-t">
+  <div class="bell" aria-hidden="true">📞</div>
+  <h2 id="inc-t"></h2>
+  <div class="row"><button id="ans"></button><button id="dis"></button></div>
+</div>
 <div id="audios" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -99,14 +113,14 @@ input{background:var(--panel);border:1px solid var(--line);border-radius:12px;pa
 "use strict";
 var MAX=8;
 var T={
- en:{title:"Family Talk",intro:"A private walkie-talkie and video room for the family. Everyone types the same family code.",name:"Your name",code:"Family code",codehelp:"Choose one code for the whole family (8 letters or more) and share it only with them. Anyone who knows the code can join.",go:"Join the family room",leave:"Leave",ptt:"Hold to talk",ptt2:"everyone hears you",live:"Talking…",live2:"release to stop",open:"Open mic",cam:"Video",flip:"Flip camera",alone:"Nobody else is here yet. Family members need to open the app and type the same code to hear you.",conn:"Connecting…",online:"Connected",people:"in the room",off:"Connection lost. Trying again…",full:"The room is full (8 people).",needname:"Type your name.",needcode:"The family code needs 8 letters or more.",nomic:"The microphone is blocked. Allow it for this page in the browser settings, then try again.",nocam:"The camera is blocked or busy.",nolib:"Could not load the app. Check the internet and reload.",talking:" is talking",you:"You",lang:"العربية"},
- ar:{title:"حديث العائلة",intro:"غرفة خاصة للعائلة: لاسلكي ومكالمة فيديو. الجميع يكتب نفس رمز العائلة.",name:"اسمك",code:"رمز العائلة",codehelp:"اختر رمزاً واحداً لكل العائلة (٨ أحرف أو أكثر) وشاركه معهم فقط. كل من يعرف الرمز يستطيع الدخول.",go:"ادخل غرفة العائلة",leave:"خروج",ptt:"اضغط وتكلم",ptt2:"الجميع يسمعك",live:"تتكلم الآن…",live2:"ارفع إصبعك للتوقف",open:"ميكروفون مفتوح",cam:"فيديو",flip:"تبديل الكاميرا",alone:"لا يوجد أحد غيرك الآن. يجب أن يفتح أفراد العائلة التطبيق ويكتبوا نفس الرمز ليسمعوك.",conn:"جارٍ الاتصال…",online:"متصل",people:"في الغرفة",off:"انقطع الاتصال. نحاول مرة أخرى…",full:"الغرفة ممتلئة (٨ أشخاص).",needname:"اكتب اسمك.",needcode:"رمز العائلة يحتاج ٨ أحرف أو أكثر.",nomic:"الميكروفون محظور. اسمح به لهذه الصفحة من إعدادات المتصفح ثم حاول مرة أخرى.",nocam:"الكاميرا محظورة أو مشغولة.",nolib:"تعذر تحميل التطبيق. تحقق من الإنترنت وأعد التحميل.",talking:" يتكلم",you:"أنت",lang:"English"}
+ en:{title:"Family Talk",intro:"A private walkie-talkie and video room for the family. Everyone types the same family code.",name:"Your name",code:"Family code",codehelp:"Choose one code for the whole family (8 letters or more) and share it only with them. Anyone who knows the code can join.",go:"Join the family room",leave:"Leave",ptt:"Hold to talk",ptt2:"everyone hears you",live:"Talking…",live2:"release to stop",open:"Open mic",cam:"Video",flip:"Flip camera",alone:"Nobody else is here yet. Family members need to open the app and type the same code to hear you.",conn:"Connecting…",online:"Connected",people:"in the room",off:"Connection lost. Trying again…",full:"The room is full (8 people).",needname:"Type your name.",needcode:"The family code needs 8 letters or more.",nomic:"The microphone is blocked. Allow it for this page in the browser settings, then try again.",nocam:"The camera is blocked or busy.",nolib:"Could not load the app. Check the internet and reload.",talking:" is talking",you:"You",lang:"العربية",call:"Call the family",calling:"Ringing… tap to cancel",incoming:" is calling the family",answer:"Answer",dismiss:"Not now",noone:"Nobody else is in the room to call.",ntitle:"Family Talk"},
+ ar:{title:"حديث العائلة",intro:"غرفة خاصة للعائلة: لاسلكي ومكالمة فيديو. الجميع يكتب نفس رمز العائلة.",name:"اسمك",code:"رمز العائلة",codehelp:"اختر رمزاً واحداً لكل العائلة (٨ أحرف أو أكثر) وشاركه معهم فقط. كل من يعرف الرمز يستطيع الدخول.",go:"ادخل غرفة العائلة",leave:"خروج",ptt:"اضغط وتكلم",ptt2:"الجميع يسمعك",live:"تتكلم الآن…",live2:"ارفع إصبعك للتوقف",open:"ميكروفون مفتوح",cam:"فيديو",flip:"تبديل الكاميرا",alone:"لا يوجد أحد غيرك الآن. يجب أن يفتح أفراد العائلة التطبيق ويكتبوا نفس الرمز ليسمعوك.",conn:"جارٍ الاتصال…",online:"متصل",people:"في الغرفة",off:"انقطع الاتصال. نحاول مرة أخرى…",full:"الغرفة ممتلئة (٨ أشخاص).",needname:"اكتب اسمك.",needcode:"رمز العائلة يحتاج ٨ أحرف أو أكثر.",nomic:"الميكروفون محظور. اسمح به لهذه الصفحة من إعدادات المتصفح ثم حاول مرة أخرى.",nocam:"الكاميرا محظورة أو مشغولة.",nolib:"تعذر تحميل التطبيق. تحقق من الإنترنت وأعد التحميل.",talking:" يتكلم",you:"أنت",lang:"English",call:"اتصل بالعائلة",calling:"يرن… اضغط للإلغاء",incoming:" يتصل بالعائلة",answer:"رد",dismiss:"ليس الآن",noone:"لا يوجد أحد غيرك في الغرفة للاتصال به.",ntitle:"حديث العائلة"}
 };
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var lang=store.get("ft.lang")||((navigator.language||"").indexOf("ar")===0?"ar":"en");
 var $=function(id){return document.getElementById(id)};
 function t(k){return T[lang][k]}
-var st={joined:false,peer:null,slot:-1,prefix:"",name:"",mic:null,cam:null,facing:"user",talking:false,open:false,peers:{},pending:{},status:"conn",timer:null,wake:null};
+var st={joined:false,peer:null,slot:-1,prefix:"",name:"",mic:null,cam:null,facing:"user",talking:false,open:false,peers:{},pending:{},ringing:false,ringFrom:null,toneT:null,ringT:null,status:"conn",timer:null,wake:null};
 
 function paint(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
@@ -114,6 +128,7 @@ function paint(){
   $("t-name").textContent=t("name");$("t-code").textContent=t("code");$("t-codehelp").textContent=t("codehelp");
   $("go").textContent=t("go");$("leave").textContent=t("leave");$("lang").textContent=t("lang");
   $("open").textContent=t("open");$("cam").textContent=t("cam");$("flip").textContent=t("flip");
+  $("ans").textContent=t("answer");$("dis").textContent=t("dismiss");paintRing();
   $("empty").textContent=t("alone");paintPtt();paintPeople();paintStatus();
 }
 function paintPtt(){var live=st.talking||st.open;$("ptt").classList.toggle("live",live);$("t-ptt").textContent=live?t("live"):t("ptt");$("t-ptt2").textContent=st.open?"":(live?t("live2"):t("ptt2"))}
@@ -148,7 +163,8 @@ function join(){
   if(!name){$("err").textContent=t("needname");return}
   if(code.length<8){$("err").textContent=t("needcode");return}
   if(typeof Peer==="undefined"){$("err").textContent=t("nolib");return}
-  $("go").disabled=true;
+  $("go").disabled=true;wakeAudio();
+  try{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}
   navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(s){
     st.mic=s;setMic(false);st.name=name;store.set("ft.name",name);store.set("ft.code",code);
     return hashCode(code);
@@ -201,6 +217,7 @@ function wireData(c){
     var e=ent(id);if(e.data&&e.data!==c&&e.data.open){try{c.close()}catch(x){}return}
     e.data=c;delete st.pending[id];c.send({k:"hello",name:st.name,talk:st.talking||st.open});
     if(st.slot>seat(id))callAudio(id);
+    if(st.ringing)c.send({k:"ring",on:true});
     if(st.cam)callVideo(id);
   });
   c.on("data",function(m){
@@ -208,11 +225,13 @@ function wireData(c){
     if(m.k==="hello"){e.name=String(m.name||"").slice(0,20);e.talking=!!m.talk;paintPeople()}
     else if(m.k==="talk"){var was=e.talking;e.talking=!!m.on;if(e.talking&&!was)beep(660,.07);paintPeople()}
     else if(m.k==="camoff"){dropTile(id)}
+    else if(m.k==="ring"){if(m.on)ringIn(id);else if(st.ringFrom===id)ringInStop()}
+    else if(m.k==="answer"){if(st.ringing){ringOutStop();setOpen(true)}}
   });
   var gone=function(){var e=st.peers[id];if(!e||e.data!==c)return;drop(id)};
   c.on("close",gone);c.on("error",gone);
 }
-function drop(id){var e=st.peers[id];if(!e)return;["audio","vOut","vIn"].forEach(function(k){try{e[k]&&e[k].close()}catch(x){}});var a=$("a-"+id);if(a)a.remove();dropTile(id);delete st.peers[id];paintPeople()}
+function drop(id){var e=st.peers[id];if(!e)return;if(st.ringFrom===id)ringInStop();["audio","vOut","vIn"].forEach(function(k){try{e[k]&&e[k].close()}catch(x){}});var a=$("a-"+id);if(a)a.remove();dropTile(id);delete st.peers[id];paintPeople()}
 function send(m){Object.keys(st.peers).forEach(function(id){var c=st.peers[id].data;if(c&&c.open){try{c.send(m)}catch(e){}}})}
 
 /* ---------- audio ---------- */
@@ -237,7 +256,43 @@ function talk(on){
   paintPtt();paintPeople();
 }
 var actx=null;
-function beep(f,d){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=.06;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function wakeAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume()}catch(e){}}
+function beep(f,d,vol){try{wakeAudio();var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=vol||.06;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+
+/* ---------- ringing ---------- */
+function tone(kind){
+  stopTone();
+  var play=function(){
+    if(kind==="in"){beep(784,.3,.22);setTimeout(function(){beep(988,.3,.22)},330);setTimeout(function(){beep(1175,.45,.22)},660);if(navigator.vibrate)navigator.vibrate([350,150,350,150,500])}
+    else{beep(440,.9,.05)}
+  };
+  play();st.toneT=setInterval(play,kind==="in"?2200:3000);
+}
+function stopTone(){clearInterval(st.toneT);st.toneT=null;if(navigator.vibrate)navigator.vibrate(0)}
+function others(){return Object.keys(st.peers).filter(function(id){var c=st.peers[id].data;return c&&c.open}).length}
+function paintRing(){var b=$("ring");b.textContent=st.ringing?t("calling"):t("call");b.classList.toggle("calling",st.ringing)}
+function ringOut(){
+  if(!others()){$("who").textContent=t("noone");setTimeout(paintPeople,3000);return}
+  st.ringing=true;send({k:"ring",on:true});tone("out");paintRing();
+  clearTimeout(st.ringT);st.ringT=setTimeout(ringOutStop,40000);
+}
+function ringOutStop(){if(!st.ringing)return;st.ringing=false;clearTimeout(st.ringT);send({k:"ring",on:false});stopTone();paintRing()}
+function ringIn(id){
+  if(st.ringing)return; /* I am already calling everyone */
+  st.ringFrom=id;var name=(st.peers[id]&&st.peers[id].name)||"";
+  $("inc-t").textContent=name+t("incoming");$("inc").classList.remove("hide");tone("in");
+  clearTimeout(st.ringT);st.ringT=setTimeout(ringInStop,45000);
+  notify(name+t("incoming"));
+}
+function ringInStop(){st.ringFrom=null;clearTimeout(st.ringT);$("inc").classList.add("hide");stopTone();unnotify()}
+function answer(){var id=st.ringFrom;ringInStop();var c=id&&st.peers[id]&&st.peers[id].data;if(c&&c.open){try{c.send({k:"answer"})}catch(e){}}setOpen(true)}
+function setOpen(on){st.open=on;$("open").setAttribute("aria-pressed",String(on));st.talking=false;setMic(on);send({k:"talk",on:on});beep(on?880:520,.07);paintPtt();paintPeople()}
+function notify(text){
+  try{if(!("Notification" in window)||Notification.permission!=="granted"||!document.hidden||!navigator.serviceWorker)return;
+    navigator.serviceWorker.ready.then(function(r){r.showNotification(t("ntitle"),{body:text,tag:"ft-ring",renotify:true,requireInteraction:true,icon:"icon-192.png",badge:"icon-192.png",vibrate:[350,150,350,150,500]})}).catch(function(){})}catch(e){}
+}
+function unnotify(){try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(function(r){return r.getNotifications({tag:"ft-ring"})}).then(function(l){(l||[]).forEach(function(n){n.close()})}).catch(function(){})}catch(e){}}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
 
 /* ---------- video ---------- */
 function showTile(id,stream,mine){
@@ -264,7 +319,7 @@ function camOff(){
 function keepAwake(){if(!("wakeLock" in navigator))return;navigator.wakeLock.request("screen").then(function(w){st.wake=w}).catch(function(){})}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&st.joined){keepAwake();if(st.peer&&st.peer.disconnected&&!st.peer.destroyed)st.peer.reconnect();sweep()}});
 function leave(){
-  st.joined=false;clearInterval(st.timer);talk(false);camOff();
+  ringOutStop();ringInStop();st.joined=false;clearInterval(st.timer);talk(false);camOff();
   Object.keys(st.peers).forEach(drop);st.pending={};
   try{st.peer&&st.peer.destroy()}catch(e){}st.peer=null;
   if(st.mic)st.mic.getTracks().forEach(function(tr){tr.stop()});st.mic=null;st.open=false;$("open").setAttribute("aria-pressed","false");
@@ -284,7 +339,10 @@ ptt.addEventListener("pointerdown",function(e){e.preventDefault();if(st.open)ret
 ptt.addEventListener("contextmenu",function(e){e.preventDefault()});
 ptt.addEventListener("keydown",function(e){if((e.key===" "||e.key==="Enter")&&!e.repeat&&!st.open){e.preventDefault();talk(true)}});
 ptt.addEventListener("keyup",function(e){if((e.key===" "||e.key==="Enter")&&!st.open){e.preventDefault();talk(false)}});
-$("open").addEventListener("click",function(){st.open=!st.open;this.setAttribute("aria-pressed",String(st.open));st.talking=false;setMic(st.open);send({k:"talk",on:st.open});beep(st.open?880:520,.07);paintPtt();paintPeople()});
+$("open").addEventListener("click",function(){setOpen(!st.open)});
+$("ring").addEventListener("click",function(){if(st.ringing)ringOutStop();else ringOut()});
+$("ans").addEventListener("click",answer);
+$("dis").addEventListener("click",ringInStop);
 $("cam").addEventListener("click",function(){if(st.cam)camOff();else camOn()});
 $("flip").addEventListener("click",function(){st.facing=st.facing==="user"?"environment":"user";if(st.cam){st.cam.getTracks().forEach(function(tr){tr.stop()});st.cam=null;camOn()}});
 $("name").value=store.get("ft.name")||"";$("code").value=store.get("ft.code")||"";
