@@ -1,6 +1,16 @@
-/* Family Talk: shows the "is calling" notification and reopens the room when it is tapped. */
+/* Over: shows "is calling you" notifications, also when the app is closed, and reopens the app when one is tapped. */
 self.addEventListener("install",function(){self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(self.clients.claim())});
+self.addEventListener("push",function(e){
+  var d={};try{d=e.data?e.data.json():{}}catch(x){}
+  e.waitUntil(caches.open("over-meta").then(function(c){return c.match("meta")}).then(function(r){return r?r.json():{}}).catch(function(){return {}}).then(function(m){
+    var ar=m&&m.lang==="ar",known=m&&m.contacts&&typeof d.from==="string"?m.contacts[d.from]:"";
+    var name=String(known||"").slice(0,20)||(ar?"جهة اتصال":"A contact");
+    var msg=d.t==="msg";
+    var body=msg?(ar?name+" أرسل لك رسالة. افتح Over لقراءتها.":name+" sent you a message. Open Over to read it."):(ar?name+" يتصل بك. اضغط للرد.":name+" is calling you. Tap to answer.");
+    return self.registration.showNotification("Over",{body:body,tag:msg?"ft-msg":"ft-ring",renotify:true,requireInteraction:!msg,icon:"icon-192.png",badge:"icon-192.png",vibrate:msg?[200]:[350,150,350,150,500,150,350],data:{from:d.from||""}});
+  }));
+});
 self.addEventListener("notificationclick",function(e){
   e.notification.close();
   e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(function(list){
