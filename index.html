@@ -142,6 +142,9 @@ details{box-shadow:none}
 #c-videos:empty{display:none}
 #inc h2{color:var(--ink)}
 .code{color:#008069}
+.tog.inv{padding:10px 14px;min-height:44px;font-size:14.5px}
+#i-wa{background:#25d366;color:#fff;border-color:#25d366;font-weight:650}
+.card .chip{color:var(--mute)}
 .tog[aria-pressed="true"]{color:#008069;border-color:var(--go)}
 .av{background:#b8c4ca}
 </style>
@@ -165,7 +168,9 @@ details{box-shadow:none}
       <div class="card">
         <div class="lbl" id="t-mycode"></div>
         <div class="code" id="mycode"></div>
-        <div class="row" style="justify-content:flex-start"><button class="tog" id="share"></button><button class="tog" id="copy"></button></div>
+        <div class="lbl" id="t-invite"></div>
+        <div class="row" style="justify-content:flex-start"><button class="tog inv" id="i-wa"></button><button class="tog inv" id="i-sms"></button><button class="tog inv" id="i-copy"></button><button class="tog inv hide" id="share"></button></div>
+        <div class="row" style="justify-content:flex-start"><button class="chip" id="copy"></button></div>
         <div class="note" id="t-codeinfo"></div>
       </div>
       <ul id="reqs"></ul>
@@ -244,9 +249,9 @@ details{box-shadow:none}
 var MAX=8;
 var T={
  en:{title:"Over",intro:"A private walkie-talkie and video room for the family. Everyone types the same family code.",name:"Your name",code:"Family code",codehelp:"Choose one code for the whole family (8 letters or more) and share it only with them. Anyone who knows the code can join.",go:"Join the family room",leave:"Leave",ptt:"Hold to talk",ptt2:"everyone hears you",live:"Talking…",live2:"release to stop",open:"Open mic",cam:"Video",flip:"Flip camera",alone:"Nobody else is here yet. Family members need to open the app and type the same code to hear you.",conn:"Connecting…",online:"Connected",people:"in the room",off:"Connection lost. Trying again…",full:"The room is full (8 people).",needname:"Type your name.",needcode:"The family code needs 8 letters or more.",nomic:"The microphone is blocked. Allow it for this page in the browser settings, then try again.",nocam:"The camera is blocked or busy.",nolib:"Could not load the app. Check the internet and reload.",talking:" is talking",you:"You",lang:"العربية",call:"Call the family",calling:"Ringing… tap to cancel",incoming:" is calling the family",answer:"Answer",dismiss:"Not now",noone:"Nobody else is in the room to call.",ntitle:"Over",
-  hintro:"A private walkie-talkie and video app for family and friends. Your contacts are saved only on this phone. Nobody else can see them.",hname:"Your name",hgo:"Go online",mycode:"Your code",codeinfo:"Give your code only to people you want to talk to. Only people you added to your contacts can call you.",share:"Send my invite",copy:"Copy code",copied:"Copied",contacts:"My contacts",cempty:"No contacts yet. Send your invite, or add a contact with their code.",add:"Add a contact",aname:"Their name",acode:"Their code",ago:"Add",badcode:"That code is not valid. It has 12 letters and numbers.",selfcode:"That is your own code.",toroom:"Family room (group)",back:"Back",on:"online",offl:"offline",reqtext:" wants to add you to contacts",invtext:"Add this contact?",accept:"Add",ignore:"Ignore",callc:"Call",incomingc:" is calling you",coff:" is offline. They need to open the app.",remove:"Remove",sure:"Remove?",invite:"Add me on Over: ",dup:"Over is already open in another tab or device with this code.",cptt2:"only this contact hears you",msgph:"Message",send:"Send",attach:"Send a photo, video or file",toobig:"The file is too big (50 MB at most).",later:"will be sent when they are online",nostore:"Messages and files are not saved. They disappear when you close the app.",fileoff:"Photos, videos and files can be sent only while the contact is online.",sending:"sending…",filegone:"(file is no longer on this phone)",save:"Save"},
+  hintro:"A private walkie-talkie and video app for family and friends. Your contacts are saved only on this phone. Nobody else can see them.",hname:"Your name",hgo:"Go online",mycode:"Your code",codeinfo:"Give your code only to people you want to talk to. Only people you added to your contacts can call you.",share:"More…",copy:"Copy my code",copied:"Copied",tinvite:"Invite someone: send them your link. When they open it you are both added automatically.",iwa:"WhatsApp",isms:"SMS",icopy:"Copy link",contacts:"My contacts",cempty:"No contacts yet. Send your invite, or add a contact with their code.",add:"Add a contact",aname:"Their name",acode:"Their code",ago:"Add",badcode:"That code is not valid. It has 12 letters and numbers.",selfcode:"That is your own code.",toroom:"Family room (group)",back:"Back",on:"online",offl:"offline",reqtext:" wants to add you to contacts",invtext:"Add this contact?",accept:"Add",ignore:"Ignore",callc:"Call",incomingc:" is calling you",coff:" is offline. They need to open the app.",remove:"Remove",sure:"Remove?",invite:"Talk to me on Over (walkie-talkie, calls and chat). Open this link: ",dup:"Over is already open in another tab or device with this code.",cptt2:"only this contact hears you",msgph:"Message",send:"Send",attach:"Send a photo, video or file",toobig:"The file is too big (50 MB at most).",later:"will be sent when they are online",nostore:"Messages and files are not saved. They disappear when you close the app.",fileoff:"Photos, videos and files can be sent only while the contact is online.",sending:"sending…",filegone:"(file is no longer on this phone)",save:"Save"},
  ar:{title:"أوفر · Over",intro:"غرفة خاصة للعائلة: لاسلكي ومكالمة فيديو. الجميع يكتب نفس رمز العائلة.",name:"اسمك",code:"رمز العائلة",codehelp:"اختر رمزاً واحداً لكل العائلة (٨ أحرف أو أكثر) وشاركه معهم فقط. كل من يعرف الرمز يستطيع الدخول.",go:"ادخل غرفة العائلة",leave:"خروج",ptt:"اضغط وتكلم",ptt2:"الجميع يسمعك",live:"تتكلم الآن…",live2:"ارفع إصبعك للتوقف",open:"ميكروفون مفتوح",cam:"فيديو",flip:"تبديل الكاميرا",alone:"لا يوجد أحد غيرك الآن. يجب أن يفتح أفراد العائلة التطبيق ويكتبوا نفس الرمز ليسمعوك.",conn:"جارٍ الاتصال…",online:"متصل",people:"في الغرفة",off:"انقطع الاتصال. نحاول مرة أخرى…",full:"الغرفة ممتلئة (٨ أشخاص).",needname:"اكتب اسمك.",needcode:"رمز العائلة يحتاج ٨ أحرف أو أكثر.",nomic:"الميكروفون محظور. اسمح به لهذه الصفحة من إعدادات المتصفح ثم حاول مرة أخرى.",nocam:"الكاميرا محظورة أو مشغولة.",nolib:"تعذر تحميل التطبيق. تحقق من الإنترنت وأعد التحميل.",talking:" يتكلم",you:"أنت",lang:"English",call:"اتصل بالعائلة",calling:"يرن… اضغط للإلغاء",incoming:" يتصل بالعائلة",answer:"رد",dismiss:"ليس الآن",noone:"لا يوجد أحد غيرك في الغرفة للاتصال به.",ntitle:"Over",
-  hintro:"تطبيق خاص للعائلة والأصدقاء: لاسلكي ومكالمة فيديو. جهات اتصالك محفوظة في هذا الجوال فقط ولا يراها أحد غيرك.",hname:"اسمك",hgo:"اتصل الآن",mycode:"رمزك",codeinfo:"أعطِ رمزك فقط لمن تريد التحدث معه. لا يستطيع الاتصال بك إلا من أضفته إلى جهات اتصالك.",share:"أرسل دعوتي",copy:"انسخ الرمز",copied:"تم النسخ",contacts:"جهات اتصالي",cempty:"لا توجد جهات اتصال بعد. أرسل دعوتك أو أضف جهة اتصال برمزها.",add:"إضافة جهة اتصال",aname:"الاسم",acode:"الرمز",ago:"إضافة",badcode:"الرمز غير صحيح. الرمز ١٢ حرفاً ورقماً.",selfcode:"هذا رمزك أنت.",toroom:"غرفة العائلة (مجموعة)",back:"رجوع",on:"متصل",offl:"غير متصل",reqtext:" يريد إضافتك إلى جهات الاتصال",invtext:"إضافة جهة الاتصال هذه؟",accept:"إضافة",ignore:"تجاهل",callc:"اتصال",incomingc:" يتصل بك",coff:" غير متصل. يجب أن يفتح التطبيق.",remove:"حذف",sure:"حذف؟",invite:"أضفني في تطبيق Over: ",dup:"تطبيق Over مفتوح بهذا الرمز في تبويب أو جهاز آخر.",cptt2:"جهة الاتصال هذه فقط تسمعك",msgph:"رسالة",send:"إرسال",attach:"أرسل صورة أو فيديو أو ملف",toobig:"الملف كبير جداً (الحد ٥٠ ميجابايت).",later:"سترسل عندما يتصل",nostore:"الرسائل والملفات لا تُحفظ. تختفي عند إغلاق التطبيق.",fileoff:"الصور والفيديو والملفات ترسل فقط عندما تكون جهة الاتصال متصلة.",sending:"جارٍ الإرسال…",filegone:"(الملف لم يعد في هذا الجوال)",save:"حفظ"}
+  hintro:"تطبيق خاص للعائلة والأصدقاء: لاسلكي ومكالمة فيديو. جهات اتصالك محفوظة في هذا الجوال فقط ولا يراها أحد غيرك.",hname:"اسمك",hgo:"اتصل الآن",mycode:"رمزك",codeinfo:"أعطِ رمزك فقط لمن تريد التحدث معه. لا يستطيع الاتصال بك إلا من أضفته إلى جهات اتصالك.",share:"المزيد…",copy:"انسخ رمزي",copied:"تم النسخ",tinvite:"لدعوة شخص: أرسل له رابطك. عندما يفتحه تُضافان لبعض تلقائياً.",iwa:"واتساب",isms:"رسالة SMS",icopy:"انسخ الرابط",contacts:"جهات اتصالي",cempty:"لا توجد جهات اتصال بعد. أرسل دعوتك أو أضف جهة اتصال برمزها.",add:"إضافة جهة اتصال",aname:"الاسم",acode:"الرمز",ago:"إضافة",badcode:"الرمز غير صحيح. الرمز ١٢ حرفاً ورقماً.",selfcode:"هذا رمزك أنت.",toroom:"غرفة العائلة (مجموعة)",back:"رجوع",on:"متصل",offl:"غير متصل",reqtext:" يريد إضافتك إلى جهات الاتصال",invtext:"إضافة جهة الاتصال هذه؟",accept:"إضافة",ignore:"تجاهل",callc:"اتصال",incomingc:" يتصل بك",coff:" غير متصل. يجب أن يفتح التطبيق.",remove:"حذف",sure:"حذف؟",invite:"كلمني على تطبيق Over (لاسلكي ومكالمات ومحادثة). افتح هذا الرابط: ",dup:"تطبيق Over مفتوح بهذا الرمز في تبويب أو جهاز آخر.",cptt2:"جهة الاتصال هذه فقط تسمعك",msgph:"رسالة",send:"إرسال",attach:"أرسل صورة أو فيديو أو ملف",toobig:"الملف كبير جداً (الحد ٥٠ ميجابايت).",later:"سترسل عندما يتصل",nostore:"الرسائل والملفات لا تُحفظ. تختفي عند إغلاق التطبيق.",fileoff:"الصور والفيديو والملفات ترسل فقط عندما تكون جهة الاتصال متصلة.",sending:"جارٍ الإرسال…",filegone:"(الملف لم يعد في هذا الجوال)",save:"حفظ"}
 };
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var lang=store.get("ft.lang")||((navigator.language||"").indexOf("ar")===0?"ar":"en");
@@ -565,7 +570,9 @@ function onMsgU(a,cs,m){
   if(m.k==="proof"&&cs.pub&&!cs.ok){
     return crypto.subtle.verify(SIG,cs.pub,unb64(String(m.sig||"")),new TextEncoder().encode("ft1|"+cs.nonce+"|"+a+"|"+U.addr)).then(function(ok){if(!ok){cs.c.close();return}cs.ok=true;adoptU(a,cs)});
   }
-  var L=U.links[a];if(!cs.ok||!L||L.cs!==cs||!contact(a))return; /* everything below: proven contacts only */
+  var L=U.links[a];
+  if(m.k==="tok"&&cs.ok&&L&&L.cs===cs&&!contact(a)){if(useInvite(String(m.tok||""))){addContact(a,cs.name||fmt(a));beep(880,.08)}return}
+  if(!cs.ok||!L||L.cs!==cs||!contact(a))return; /* everything below: proven contacts only */
   if(m.k==="talk"){var was=L.talking;L.talking=!!m.on;if(L.talking&&!was)beep(660,.07);paintU()}
   else if(m.k==="ring"){if(m.on){if(U.ringOut===a){ringOutStopU(true);setOpenU(true)}else ringInU(a)}else if(U.ringIn===a)ringInStopU()}
   else if(m.k==="answer"){if(U.ringOut===a){ringOutStopU(true);setOpenU(true)}}
@@ -636,6 +643,7 @@ function adoptU(a,cs){
     L.cs=cs;try{old.c.close()}catch(e){}
   } else L.cs=cs;
   delete U.pending[a];
+  if(contact(a)&&contact(a).k){try{cs.c.send({k:"tok",tok:contact(a).k})}catch(e){}}
   if(contact(a)){delete U.reqs[a];if(U.addr>a)callAudioU(a);if(U.cur===a&&(U.talking||U.open))sendU(a,{k:"talk",on:true});flushU(a)}
   else if(!U.ignored[a]){U.reqs[a]={name:cs.name,kind:"req"}}
   else{try{cs.c.close()}catch(e){}return} /* ignored: do not stay connected */
@@ -721,7 +729,7 @@ function paintChat(){
 }
 function paintU(){
   $("t-hintro").textContent=t("hintro");$("t-hname").textContent=t("hname");$("h-go").textContent=t("hgo");$("back").textContent=t("back");
-  $("t-mycode").textContent=t("mycode");$("mycode").textContent=U.addr?fmt(U.addr):"";$("share").textContent=t("share");$("copy").textContent=t("copy");$("t-codeinfo").textContent=t("codeinfo");
+  $("t-mycode").textContent=t("mycode");$("mycode").textContent=U.addr?fmt(U.addr):"";$("share").textContent=t("share");$("copy").textContent=t("copy");$("t-invite").textContent=t("tinvite");$("i-wa").textContent=t("iwa");$("i-sms").textContent=t("isms");$("i-copy").textContent=t("icopy");$("share").classList.toggle("hide",!navigator.share);$("t-codeinfo").textContent=t("codeinfo");
   $("t-contacts").textContent=t("contacts");$("t-add").textContent=t("add");$("t-aname").textContent=t("aname");$("t-acode").textContent=t("acode");$("a-go").textContent=t("ago");$("toroom").textContent=t("toroom");
   var ul=$("clist");ul.textContent="";
   U.contacts.forEach(function(ct){
@@ -756,18 +764,25 @@ function removeContact(a){
   if(U.cur===a)closeChat();delete U.hist[a];delete U.unread[a];U.contacts=U.contacts.filter(function(c){return c.a!==a});saveContacts();U.rmAsk=null;U.ignored[a]=true;
   var L=U.links[a];if(L&&L.cs){try{L.cs.c.close()}catch(e){}}dropU(a);paintU();
 }
-function inviteLink(){return location.origin+location.pathname+"#add="+U.addr+"&n="+encodeURIComponent(U.name)}
+/* invite links carry a one-time key: whoever opens the link first is added automatically, once */
+function invites(){var l=[];try{l=JSON.parse(store.get("ft.inv")||"[]")||[]}catch(e){}var now=Date.now();return l.filter(function(x){return x&&x.k&&now-x.ts<14*864e5}).slice(-30)}
+function inviteLink(){var k=clean(b64(crypto.getRandomValues(new Uint8Array(20))))+"x",l=invites();k=k.slice(0,16);l.push({k:k,ts:Date.now()});store.set("ft.inv",JSON.stringify(l));return location.origin+location.pathname+"#add="+U.addr+"&n="+encodeURIComponent(U.name)+"&k="+k}
+function useInvite(k){var l=invites(),n=l.filter(function(x){return x.k!==k});if(n.length===l.length)return false;store.set("ft.inv",JSON.stringify(n));return true}
+function inviteText(){return t("invite")+inviteLink()}
 function takeInvite(){
-  var m=/[#&]add=([^&]+)/.exec(location.hash),n=/[#&]n=([^&]*)/.exec(location.hash);if(!m)return;
+  var m=/[#&]add=([^&]+)/.exec(location.hash),n=/[#&]n=([^&]*)/.exec(location.hash),kk=/[#&]k=([a-z0-9]{8,24})/.exec(location.hash);if(!m)return;
   var a=clean(decodeURIComponent(m[1])),name="";try{name=decodeURIComponent(n?n[1]:"").slice(0,20)}catch(e){}
   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
-  if(a.length===12&&a!==U.addr&&!contact(a)){U.reqs[a]={name:name||fmt(a),kind:"invite"};paintU()}
+  if(a.length===12&&a!==U.addr){if(!contact(a))addContact(a,name||fmt(a));if(kk){contact(a).k=kk[1];saveContacts();if(linked(a))sendU(a,{k:"tok",tok:kk[1]})}paintU()}
 }
 $("h-go").addEventListener("click",goOnline);
 $("h-name").addEventListener("keydown",function(e){if(e.key==="Enter")goOnline()});
 $("a-go").addEventListener("click",function(){var e=addContact($("a-code").value,$("a-name").value);$("a-err").textContent=e;if(!e){$("a-code").value="";$("a-name").value="";$("addbox").open=false}});
 $("copy").addEventListener("click",function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(fmt(U.addr)):Promise.reject()).then(function(){b.textContent=t("copied");setTimeout(paintU,1500)}).catch(function(){})});
-$("share").addEventListener("click",function(){var b=this,txt=t("invite")+inviteLink();if(navigator.share){navigator.share({text:txt}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){b.textContent=t("copied");setTimeout(paintU,1500)}).catch(function(){})}});
+$("share").addEventListener("click",function(){if(navigator.share)navigator.share({text:inviteText()}).catch(function(){})});
+$("i-wa").addEventListener("click",function(){window.open("https://wa.me/?text="+encodeURIComponent(inviteText()),"_blank","noopener")});
+$("i-sms").addEventListener("click",function(){location.href="sms:?&body="+encodeURIComponent(inviteText())});
+$("i-copy").addEventListener("click",function(){var b=this;if(!navigator.clipboard)return;navigator.clipboard.writeText(inviteLink()).then(function(){b.textContent=t("copied");setTimeout(paintU,1500)}).catch(function(){})});
 $("toroom").addEventListener("click",function(){$("home").classList.add("hide");$("join").classList.remove("hide");$("back").classList.remove("hide")});
 $("back").addEventListener("click",function(){if(U.cur)closeChat();else{$("join").classList.add("hide");$("home").classList.remove("hide");$("back").classList.add("hide")}});
 var cp=$("c-ptt");
@@ -790,7 +805,7 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
 try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("ft.h.")===0)localStorage.removeItem(k)})}catch(e){}
 loadContacts();$("h-name").value=store.get("ft.name")||"";
 loadIdentity().then(paintU).catch(function(e){$("h-err").textContent=String(e&&e.message||e)});
-window.__u=U;
+window.__u=U;U.mkInvite=inviteLink;
 
 $("name").value=store.get("ft.name")||"";$("code").value=store.get("ft.code")||"";
 paint();
