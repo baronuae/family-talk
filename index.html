@@ -162,6 +162,13 @@ details{box-shadow:none}
 #getapp{display:flex;flex-direction:column;gap:8px}
 #getapp .tog{border:2px dashed var(--go);color:#008069;font-weight:650;font-size:16px;min-height:52px}
 #ioshint{white-space:pre-line;background:var(--bar);border-radius:12px;padding:12px;line-height:1.6;font-size:14px}
+#m-open{margin-top:-4px}
+#r-pick{margin:0 12px 8px;max-height:42vh;overflow:auto}
+#r-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#r-list button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;cursor:pointer;min-height:48px}
+#r-list small{color:var(--mute);font-size:13px}
+#r-list button.sent{border-color:var(--go);background:var(--soft)}
+#r-wa{background:#25d366;color:#fff;border-color:#25d366;font-weight:650}
 </style>
 </head>
 <body>
@@ -201,6 +208,13 @@ details{box-shadow:none}
         <ul id="clist"></ul>
         <div class="note" id="c-empty"></div>
       </div>
+      <button class="primary big alt" id="m-open"></button>
+      <div class="card hide" id="m-panel">
+        <div class="lbl" id="t-meet"></div>
+        <div class="row" style="justify-content:flex-start"><button class="tog inv" id="m-wa"></button><button class="tog inv" id="m-sms"></button><button class="tog inv" id="m-copy"></button></div>
+        <button class="primary" id="m-join"></button>
+        <div class="row" style="justify-content:flex-start"><button class="chip" id="m-new"></button></div>
+      </div>
       <details id="more"><summary id="t-more"></summary><div>
         <div class="lbl" id="t-mycode"></div>
         <div class="code" id="mycode"></div>
@@ -225,6 +239,7 @@ details{box-shadow:none}
       <div id="c-who" aria-live="polite"></div>
       <button id="c-ptt"><span id="t-cptt"></span><small id="t-cptt2"></small></button>
       <div class="row">
+        <button class="tog" id="c-add"></button>
         <button class="tog" id="c-ring"></button>
         <button class="tog" id="c-open" aria-pressed="false"></button>
         <button class="tog" id="c-cam" aria-pressed="false"></button>
@@ -247,10 +262,17 @@ details{box-shadow:none}
     <ul id="people"></ul>
     <div id="empty"></div>
     <div id="videos"></div>
+    <div id="r-pick" class="card hide">
+      <div class="lbl" id="t-pick"></div>
+      <ul id="r-list"></ul>
+      <div class="lbl" id="t-rlink"></div>
+      <div class="row" style="justify-content:flex-start"><button class="tog inv" id="r-wa"></button><button class="tog inv" id="r-copy"></button></div>
+    </div>
     <div id="controls">
       <div id="who" aria-live="polite"></div>
       <button id="ptt"><span id="t-ptt"></span><small id="t-ptt2"></small></button>
       <div class="row">
+        <button class="tog" id="r-add"></button>
         <button class="tog" id="ring"></button>
         <button class="tog" id="open" aria-pressed="false"></button>
         <button class="tog" id="cam" aria-pressed="false"></button>
@@ -272,16 +294,16 @@ details{box-shadow:none}
 "use strict";
 var MAX=8;
 var T={
- en:{title:"Over",intro:"A private walkie-talkie and video room for the family. Everyone types the same family code.",name:"Your name",code:"Family code",codehelp:"Choose one code for the whole family (8 letters or more) and share it only with them. Anyone who knows the code can join.",go:"Join the family room",leave:"Leave",ptt:"Hold to talk",ptt2:"everyone hears you",live:"Talking…",live2:"release to stop",open:"Open mic",cam:"Video",flip:"Flip camera",alone:"Nobody else is here yet. Family members need to open the app and type the same code to hear you.",conn:"Connecting…",online:"Connected",people:"in the room",off:"Connection lost. Trying again…",full:"The room is full (8 people).",needname:"Type your name.",needcode:"The family code needs 8 letters or more.",nomic:"The microphone is blocked. Allow it for this page in the browser settings, then try again.",nocam:"The camera is blocked or busy.",nolib:"Could not load the app. Check the internet and reload.",talking:" is talking",you:"You",lang:"العربية",call:"Call the family",calling:"Ringing… tap to cancel",incoming:" is calling the family",answer:"Answer",dismiss:"Not now",noone:"Nobody else is in the room to call.",ntitle:"Over",
-  hintro:"A private walkie-talkie and video app for family and friends. Your contacts are saved only on this phone. Nobody else can see them.",hname:"Your name",hgo:"Go online",mycode:"Your code",codeinfo:"Give your code only to people you want to talk to. Only people you added to your contacts can call you.",share:"More…",copy:"Copy my code",copied:"Copied",tinvite:"Send them your link. When they open it, you are both added automatically.",iwa:"WhatsApp",isms:"SMS",icopy:"Copy link",contacts:"My contacts",cempty:"No contacts yet. Tap Add contact and send them your link.",add:"Or type their code",aname:"Their name",acode:"Their code",ago:"Add",badcode:"That code is not valid. It has 12 letters and numbers.",selfcode:"That is your own code.",toroom:"Family room (group)",back:"Back",on:"online",offl:"offline",reqtext:" wants to add you to contacts",invtext:"Add this contact?",accept:"Add",ignore:"Ignore",callc:"Call",incomingc:" is calling you",coff:" is offline. They need to open the app.",pushed:"Notification sent. It will ring when they open Over.",invopen:"＋  Add contact",conopen:"Contacts",callbtn:"Call",more:"More options",install:"⬇  Download the app",ioshint:"Android: open this page in Chrome, tap the ⋮ menu, then “Install app” or “Add to Home screen”.\niPhone: open this page in Safari, tap the Share button, then “Add to Home Screen”.\nComputer: in Chrome, tap the install icon at the end of the address bar.",endcall:"End call",endcall2:"tap to hang up",ended:"Call ended",remove:"Remove",sure:"Remove?",invite:"Talk to me on Over (walkie-talkie, calls and chat). Open this link: ",dup:"Over is already open in another tab or device with this code.",cptt2:"only this contact hears you",msgph:"Message",send:"Send",attach:"Send a photo, video or file",toobig:"The file is too big (50 MB at most).",later:"will be sent when they are online",nostore:"Messages and files are not saved. They disappear when you close the app.",fileoff:"Photos, videos and files can be sent only while the contact is online.",sending:"sending…",filegone:"(file is no longer on this phone)",save:"Save"},
- ar:{title:"أوفر · Over",intro:"غرفة خاصة للعائلة: لاسلكي ومكالمة فيديو. الجميع يكتب نفس رمز العائلة.",name:"اسمك",code:"رمز العائلة",codehelp:"اختر رمزاً واحداً لكل العائلة (٨ أحرف أو أكثر) وشاركه معهم فقط. كل من يعرف الرمز يستطيع الدخول.",go:"ادخل غرفة العائلة",leave:"خروج",ptt:"اضغط وتكلم",ptt2:"الجميع يسمعك",live:"تتكلم الآن…",live2:"ارفع إصبعك للتوقف",open:"ميكروفون مفتوح",cam:"فيديو",flip:"تبديل الكاميرا",alone:"لا يوجد أحد غيرك الآن. يجب أن يفتح أفراد العائلة التطبيق ويكتبوا نفس الرمز ليسمعوك.",conn:"جارٍ الاتصال…",online:"متصل",people:"في الغرفة",off:"انقطع الاتصال. نحاول مرة أخرى…",full:"الغرفة ممتلئة (٨ أشخاص).",needname:"اكتب اسمك.",needcode:"رمز العائلة يحتاج ٨ أحرف أو أكثر.",nomic:"الميكروفون محظور. اسمح به لهذه الصفحة من إعدادات المتصفح ثم حاول مرة أخرى.",nocam:"الكاميرا محظورة أو مشغولة.",nolib:"تعذر تحميل التطبيق. تحقق من الإنترنت وأعد التحميل.",talking:" يتكلم",you:"أنت",lang:"English",call:"اتصل بالعائلة",calling:"يرن… اضغط للإلغاء",incoming:" يتصل بالعائلة",answer:"رد",dismiss:"ليس الآن",noone:"لا يوجد أحد غيرك في الغرفة للاتصال به.",ntitle:"Over",
-  hintro:"تطبيق خاص للعائلة والأصدقاء: لاسلكي ومكالمة فيديو. جهات اتصالك محفوظة في هذا الجوال فقط ولا يراها أحد غيرك.",hname:"اسمك",hgo:"اتصل الآن",mycode:"رمزك",codeinfo:"أعطِ رمزك فقط لمن تريد التحدث معه. لا يستطيع الاتصال بك إلا من أضفته إلى جهات اتصالك.",share:"المزيد…",copy:"انسخ رمزي",copied:"تم النسخ",tinvite:"أرسل له رابطك. عندما يفتحه تُضافان لبعض تلقائياً.",iwa:"واتساب",isms:"رسالة SMS",icopy:"انسخ الرابط",contacts:"جهات اتصالي",cempty:"لا توجد جهات اتصال بعد. اضغط «إضافة جهة اتصال» وأرسل له رابطك.",add:"أو اكتب رمزه",aname:"الاسم",acode:"الرمز",ago:"إضافة",badcode:"الرمز غير صحيح. الرمز ١٢ حرفاً ورقماً.",selfcode:"هذا رمزك أنت.",toroom:"غرفة العائلة (مجموعة)",back:"رجوع",on:"متصل",offl:"غير متصل",reqtext:" يريد إضافتك إلى جهات الاتصال",invtext:"إضافة جهة الاتصال هذه؟",accept:"إضافة",ignore:"تجاهل",callc:"اتصال",incomingc:" يتصل بك",coff:" غير متصل. يجب أن يفتح التطبيق.",pushed:"تم إرسال إشعار. سيرن عندما يفتح Over.",invopen:"＋  إضافة جهة اتصال",conopen:"جهات الاتصال",callbtn:"اتصال",more:"خيارات أخرى",install:"⬇  حمّل التطبيق",ioshint:"أندرويد: افتح هذه الصفحة في كروم، اضغط القائمة ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».\nآيفون: افتح هذه الصفحة في سفاري، اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».\nالكمبيوتر: في كروم اضغط أيقونة التثبيت في نهاية شريط العنوان.",endcall:"إنهاء المكالمة",endcall2:"اضغط للإنهاء",ended:"انتهت المكالمة",remove:"حذف",sure:"حذف؟",invite:"كلمني على تطبيق Over (لاسلكي ومكالمات ومحادثة). افتح هذا الرابط: ",dup:"تطبيق Over مفتوح بهذا الرمز في تبويب أو جهاز آخر.",cptt2:"جهة الاتصال هذه فقط تسمعك",msgph:"رسالة",send:"إرسال",attach:"أرسل صورة أو فيديو أو ملف",toobig:"الملف كبير جداً (الحد ٥٠ ميجابايت).",later:"سترسل عندما يتصل",nostore:"الرسائل والملفات لا تُحفظ. تختفي عند إغلاق التطبيق.",fileoff:"الصور والفيديو والملفات ترسل فقط عندما تكون جهة الاتصال متصلة.",sending:"جارٍ الإرسال…",filegone:"(الملف لم يعد في هذا الجوال)",save:"حفظ"}
+ en:{title:"Over",intro:"A private walkie-talkie and video room for the family. Everyone types the same family code.",name:"Your name",code:"Family code",codehelp:"Choose one code for the whole family (8 letters or more) and share it only with them. Anyone who knows the code can join.",go:"Join the family room",leave:"Leave",ptt:"Hold to talk",ptt2:"everyone hears you",live:"Talking…",live2:"release to stop",open:"Open mic",cam:"Video",flip:"Flip camera",alone:"Nobody else is here yet. Family members need to open the app and type the same code to hear you.",conn:"Connecting…",online:"Connected",people:"in the room",off:"Connection lost. Trying again…",full:"The room is full (8 people).",needname:"Type your name.",needcode:"The family code needs 8 letters or more.",nomic:"The microphone is blocked. Allow it for this page in the browser settings, then try again.",nocam:"The camera is blocked or busy.",nolib:"Could not load the app. Check the internet and reload.",talking:" is talking",you:"You",lang:"العربية",call:"Ring everyone",calling:"Ringing… tap to cancel",incoming:" is calling the room",answer:"Answer",dismiss:"Not now",noone:"Nobody else is in the room to call.",ntitle:"Over",
+  hintro:"A private walkie-talkie and video app for family and friends. Your contacts are saved only on this phone. Nobody else can see them.",hname:"Your name",hgo:"Go online",mycode:"Your code",codeinfo:"Give your code only to people you want to talk to. Only people you added to your contacts can call you.",share:"More…",copy:"Copy my code",copied:"Copied",tinvite:"Send them your link. When they open it, you are both added automatically.",iwa:"WhatsApp",isms:"SMS",icopy:"Copy link",contacts:"My contacts",cempty:"No contacts yet. Tap Add contact and send them your link.",add:"Or type their code",aname:"Their name",acode:"Their code",ago:"Add",badcode:"That code is not valid. It has 12 letters and numbers.",selfcode:"That is your own code.",toroom:"Family room (group)",back:"Back",on:"online",offl:"offline",reqtext:" wants to add you to contacts",invtext:"Add this contact?",accept:"Add",ignore:"Ignore",callc:"Call",incomingc:" is calling you",coff:" is offline. They need to open the app.",pushed:"Notification sent. It will ring when they open Over.",invopen:"＋  Add contact",conopen:"Contacts",callbtn:"Call",more:"More options",install:"⬇  Download the app",ioshint:"Android: open this page in Chrome, tap the ⋮ menu, then “Install app” or “Add to Home screen”.\niPhone: open this page in Safari, tap the Share button, then “Add to Home Screen”.\nComputer: in Chrome, tap the install icon at the end of the address bar.",meetopen:"Meeting link",tmeet:"Send this link to everyone. Whoever opens it joins the same meeting room (up to 8 people). No need to be contacts.",mjoin:"Join the meeting now",mnew:"Make a new link",minvite:"Join my meeting on Over: ",addppl:"＋ Add people",grp:" invites you to a group call",pick:"Tap a contact to ring them into this call",rlink:"Or send a link to join this call",rinvite:"Join my call on Over: ",ringing2:"ringing…",nocon:"No contacts yet.",endcall:"End call",endcall2:"tap to hang up",ended:"Call ended",remove:"Remove",sure:"Remove?",invite:"Talk to me on Over (walkie-talkie, calls and chat). Open this link: ",dup:"Over is already open in another tab or device with this code.",cptt2:"only this contact hears you",msgph:"Message",send:"Send",attach:"Send a photo, video or file",toobig:"The file is too big (50 MB at most).",later:"will be sent when they are online",nostore:"Messages and files are not saved. They disappear when you close the app.",fileoff:"Photos, videos and files can be sent only while the contact is online.",sending:"sending…",filegone:"(file is no longer on this phone)",save:"Save"},
+ ar:{title:"أوفر · Over",intro:"غرفة خاصة للعائلة: لاسلكي ومكالمة فيديو. الجميع يكتب نفس رمز العائلة.",name:"اسمك",code:"رمز العائلة",codehelp:"اختر رمزاً واحداً لكل العائلة (٨ أحرف أو أكثر) وشاركه معهم فقط. كل من يعرف الرمز يستطيع الدخول.",go:"ادخل غرفة العائلة",leave:"خروج",ptt:"اضغط وتكلم",ptt2:"الجميع يسمعك",live:"تتكلم الآن…",live2:"ارفع إصبعك للتوقف",open:"ميكروفون مفتوح",cam:"فيديو",flip:"تبديل الكاميرا",alone:"لا يوجد أحد غيرك الآن. يجب أن يفتح أفراد العائلة التطبيق ويكتبوا نفس الرمز ليسمعوك.",conn:"جارٍ الاتصال…",online:"متصل",people:"في الغرفة",off:"انقطع الاتصال. نحاول مرة أخرى…",full:"الغرفة ممتلئة (٨ أشخاص).",needname:"اكتب اسمك.",needcode:"رمز العائلة يحتاج ٨ أحرف أو أكثر.",nomic:"الميكروفون محظور. اسمح به لهذه الصفحة من إعدادات المتصفح ثم حاول مرة أخرى.",nocam:"الكاميرا محظورة أو مشغولة.",nolib:"تعذر تحميل التطبيق. تحقق من الإنترنت وأعد التحميل.",talking:" يتكلم",you:"أنت",lang:"English",call:"رن على الجميع",calling:"يرن… اضغط للإلغاء",incoming:" يتصل بالغرفة",answer:"رد",dismiss:"ليس الآن",noone:"لا يوجد أحد غيرك في الغرفة للاتصال به.",ntitle:"Over",
+  hintro:"تطبيق خاص للعائلة والأصدقاء: لاسلكي ومكالمة فيديو. جهات اتصالك محفوظة في هذا الجوال فقط ولا يراها أحد غيرك.",hname:"اسمك",hgo:"اتصل الآن",mycode:"رمزك",codeinfo:"أعطِ رمزك فقط لمن تريد التحدث معه. لا يستطيع الاتصال بك إلا من أضفته إلى جهات اتصالك.",share:"المزيد…",copy:"انسخ رمزي",copied:"تم النسخ",tinvite:"أرسل له رابطك. عندما يفتحه تُضافان لبعض تلقائياً.",iwa:"واتساب",isms:"رسالة SMS",icopy:"انسخ الرابط",contacts:"جهات اتصالي",cempty:"لا توجد جهات اتصال بعد. اضغط «إضافة جهة اتصال» وأرسل له رابطك.",add:"أو اكتب رمزه",aname:"الاسم",acode:"الرمز",ago:"إضافة",badcode:"الرمز غير صحيح. الرمز ١٢ حرفاً ورقماً.",selfcode:"هذا رمزك أنت.",toroom:"غرفة العائلة (مجموعة)",back:"رجوع",on:"متصل",offl:"غير متصل",reqtext:" يريد إضافتك إلى جهات الاتصال",invtext:"إضافة جهة الاتصال هذه؟",accept:"إضافة",ignore:"تجاهل",callc:"اتصال",incomingc:" يتصل بك",coff:" غير متصل. يجب أن يفتح التطبيق.",pushed:"تم إرسال إشعار. سيرن عندما يفتح Over.",invopen:"＋  إضافة جهة اتصال",conopen:"جهات الاتصال",callbtn:"اتصال",more:"خيارات أخرى",install:"⬇  حمّل التطبيق",ioshint:"أندرويد: افتح هذه الصفحة في كروم، اضغط القائمة ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».\nآيفون: افتح هذه الصفحة في سفاري، اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».\nالكمبيوتر: في كروم اضغط أيقونة التثبيت في نهاية شريط العنوان.",meetopen:"رابط اجتماع",tmeet:"أرسل هذا الرابط للجميع. كل من يفتحه يدخل نفس غرفة الاجتماع (حتى ٨ أشخاص). لا يلزم أن يكونوا جهات اتصال.",mjoin:"ادخل الاجتماع الآن",mnew:"أنشئ رابطاً جديداً",minvite:"ادخل اجتماعي على Over: ",addppl:"＋ إضافة أشخاص",grp:" يدعوك إلى مكالمة جماعية",pick:"اضغط على جهة اتصال ليرن عنده ويدخل المكالمة",rlink:"أو أرسل رابطاً للدخول إلى المكالمة",rinvite:"ادخل مكالمتي على Over: ",ringing2:"يرن…",nocon:"لا توجد جهات اتصال بعد.",endcall:"إنهاء المكالمة",endcall2:"اضغط للإنهاء",ended:"انتهت المكالمة",remove:"حذف",sure:"حذف؟",invite:"كلمني على تطبيق Over (لاسلكي ومكالمات ومحادثة). افتح هذا الرابط: ",dup:"تطبيق Over مفتوح بهذا الرمز في تبويب أو جهاز آخر.",cptt2:"جهة الاتصال هذه فقط تسمعك",msgph:"رسالة",send:"إرسال",attach:"أرسل صورة أو فيديو أو ملف",toobig:"الملف كبير جداً (الحد ٥٠ ميجابايت).",later:"سترسل عندما يتصل",nostore:"الرسائل والملفات لا تُحفظ. تختفي عند إغلاق التطبيق.",fileoff:"الصور والفيديو والملفات ترسل فقط عندما تكون جهة الاتصال متصلة.",sending:"جارٍ الإرسال…",filegone:"(الملف لم يعد في هذا الجوال)",save:"حفظ"}
 };
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 var lang=store.get("ft.lang")||((navigator.language||"").indexOf("ar")===0?"ar":"en");
 var $=function(id){return document.getElementById(id)};
 function t(k){return T[lang][k]}
-var st={joined:false,peer:null,slot:-1,prefix:"",name:"",mic:null,cam:null,facing:"user",talking:false,open:false,peers:{},pending:{},ringing:false,ringFrom:null,toneT:null,ringT:null,status:"conn",timer:null,wake:null};
+var st={joined:false,peer:null,slot:-1,prefix:"",name:"",mic:null,cam:null,facing:"user",talking:false,open:false,peers:{},pending:{},tmp:false,autoOpen:false,roomCode:"",inv:{},famCode:undefined,ringing:false,ringFrom:null,toneT:null,ringT:null,status:"conn",timer:null,wake:null};
 
 function paint(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
@@ -290,6 +312,7 @@ function paint(){
   $("go").textContent=t("go");$("leave").textContent=t("leave");$("lang").textContent=t("lang");
   $("open").textContent=t("open");$("cam").textContent=t("cam");$("flip").textContent=t("flip");
   $("ans").textContent=t("answer");$("dis").textContent=t("dismiss");paintRing();
+  $("r-add").textContent=t("addppl");$("c-add").textContent=t("addppl");$("t-pick").textContent=t("pick");$("t-rlink").textContent=t("rlink");$("r-wa").textContent=t("iwa");$("r-copy").textContent=t("icopy");
   if(typeof paintU==="function")paintU();
   $("empty").textContent=t("alone");paintPtt();paintPeople();paintStatus();
 }
@@ -328,11 +351,12 @@ function join(){
   $("go").disabled=true;wakeAudio();
   try{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()}catch(e){}
   navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(s){
-    st.mic=s;setMic(false);st.name=name;store.set("ft.name",name);store.set("ft.code",code);
+    st.mic=s;setMic(false);st.name=name;store.set("ft.name",name);if(!st.tmp)store.set("ft.code",code);st.roomCode=code;
     return hashCode(code);
   }).then(function(h){
     st.prefix="ft-"+h+"-";st.joined=true;
-    $("join").classList.add("hide");$("room").classList.remove("hide");$("leave").classList.remove("hide");$("back").classList.add("hide");
+    $("join").classList.add("hide");$("home").classList.add("hide");$("chat").classList.add("hide");$("room").classList.remove("hide");$("leave").classList.remove("hide");$("back").classList.add("hide");
+    if(st.autoOpen){st.autoOpen=false;setTimeout(function(){if(st.joined)setOpen(true)},400)}
     st.status="conn";paintPeople();claim(0);keepAwake();
   }).catch(function(e){$("go").disabled=false;$("err").textContent=(e&&e.name&&/NotAllowed|NotFound|Security|NotReadable/.test(e.name))?t("nomic"):String(e&&e.message||e)});
 }
@@ -487,16 +511,17 @@ function leave(){
   if(st.mic)st.mic.getTracks().forEach(function(tr){tr.stop()});st.mic=null;st.open=false;$("open").setAttribute("aria-pressed","false");
   try{st.wake&&st.wake.release()}catch(e){}
   $("room").classList.add("hide");$("home").classList.remove("hide");$("leave").classList.add("hide");$("go").disabled=false;paintPtt();
+  st.tmp=false;st.inv={};$("r-pick").classList.add("hide");if(st.famCode!==undefined){$("code").value=st.famCode;st.famCode=undefined}
 }
 window.addEventListener("pagehide",function(){try{st.peer&&st.peer.destroy()}catch(e){}});
 
 /* ---------- wiring ---------- */
 $("lang").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";store.set("ft.lang",lang);paint();saveMeta()});
-$("go").addEventListener("click",join);
-$("code").addEventListener("keydown",function(e){if(e.key==="Enter")join()});
+$("go").addEventListener("click",function(){st.tmp=false;st.autoOpen=false;join()});
+$("code").addEventListener("keydown",function(e){if(e.key==="Enter"){st.tmp=false;st.autoOpen=false;join()}});
 $("leave").addEventListener("click",leave);
 var ptt=$("ptt");
-ptt.addEventListener("pointerdown",function(e){e.preventDefault();if(st.open){setOpen(false);if(st.cam)camOff();return}try{ptt.setPointerCapture(e.pointerId)}catch(x){}talk(true)});
+ptt.addEventListener("pointerdown",function(e){e.preventDefault();if(st.open){if(st.tmp){leave();return}setOpen(false);if(st.cam)camOff();return}try{ptt.setPointerCapture(e.pointerId)}catch(x){}talk(true)});
 ["pointerup","pointercancel","lostpointercapture"].forEach(function(ev){ptt.addEventListener(ev,function(){if(!st.open)talk(false)})});
 ptt.addEventListener("contextmenu",function(e){e.preventDefault()});
 ptt.addEventListener("keydown",function(e){if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();if(st.open){setOpen(false);if(st.cam)camOff()}else talk(true)}});
@@ -514,7 +539,7 @@ $("flip").addEventListener("click",function(){st.facing=st.facing==="user"?"envi
    side proves, with a signature, that it owns the code it claims.
    ===================================================================== */
 var AB="abcdefghijkmnpqrstuvwxyz23456789";
-var U={note2:"",callAt:0,callT:null,note:"",lastPush:{},hist:{},unread:{},rx:{},name:"",addr:"",keys:null,pubB64:"",peer:null,mic:null,online:false,contacts:[],links:{},pending:{},reqs:{},ignored:{},cur:null,talking:false,open:false,cam:null,facing:"user",ringOut:null,ringIn:null,ringT:null,timer:null,rmAsk:null};
+var U={ringRoom:"",note2:"",callAt:0,callT:null,note:"",lastPush:{},hist:{},unread:{},rx:{},name:"",addr:"",keys:null,pubB64:"",peer:null,mic:null,online:false,contacts:[],links:{},pending:{},reqs:{},ignored:{},cur:null,talking:false,open:false,cam:null,facing:"user",ringOut:null,ringIn:null,ringT:null,timer:null,rmAsk:null};
 function b64(buf){var s="",u=new Uint8Array(buf);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
 function unb64(x){var s=atob(x),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
 function addrOf(raw){return crypto.subtle.digest("SHA-256",raw).then(function(h){var u=new Uint8Array(h),bits="",out="";for(var i=0;i<8;i++)bits+=("0000000"+u[i].toString(2)).slice(-8);for(var j=0;j<12;j++)out+=AB[parseInt(bits.substr(j*5,5),2)];return out})}
@@ -566,7 +591,9 @@ function goOnline(){
   try{if("Notification" in window&&Notification.permission==="default"){var rp=Notification.requestPermission();if(rp&&rp.then)rp.then(function(){if(U.online)pushSetup()})}}catch(e){}
   navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(s){
     U.mic=s;s.getAudioTracks().forEach(function(tr){tr.enabled=false});U.name=name;store.set("ft.name",name);$("name").value=name;
+    var rl=/[#&]room=([a-z0-9]{12,40})/.exec(location.hash);
     $("h-start").classList.add("hide");$("h-main").classList.remove("hide");paintU();startPeerU();keepAwake();takeInvite();
+    if(rl){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}joinRoom(rl[1],true)}
   }).catch(function(e){$("h-go").disabled=false;$("h-err").textContent=(e&&e.name&&/NotAllowed|NotFound|Security|NotReadable/.test(e.name))?t("nomic"):String(e&&e.message||e)});
 }
 function startPeerU(){
@@ -625,6 +652,7 @@ function onMsgU(a,cs,m){
   else if(m.k==="answer"){if(U.ringOut===a){ringOutStopU(true);setOpenU(true)}}
   else if(m.k==="camoff"){L.vStream=null;dropTileU(a)}
   else if(m.k==="hang"){if(U.cur===a)hangU(true)}
+  else if(m.k==="join"){var rm=String(m.room||"");if(!/^[a-z0-9]{12,40}$/.test(rm))return;if(st.joined&&st.roomCode===rm)return;if(U.cur===a&&U.open&&!m.ring)joinRoom(rm,true);else ringInU(a,rm)}
   else if(m.k==="rk"){var tk=String(m.tok||"");if(/^[A-Za-z0-9+\/=]{40,60}$/.test(tk)&&contact(a).rt!==tk){contact(a).rt=tk;saveContacts()}}
   else if(m.k==="msg"){var tx=String(m.text||"").slice(0,4000);if(tx){pushMsg(a,{me:false,t:tx,ts:Date.now()});beep(700,.05);notify(cname(a)+": "+tx.slice(0,80))}}
   else if(m.k==="fs"){
@@ -693,6 +721,7 @@ function adoptU(a,cs){
   } else L.cs=cs;
   delete U.pending[a];
   if(contact(a)&&contact(a).k){try{cs.c.send({k:"tok",tok:contact(a).k})}catch(e){}}
+  if(contact(a)&&st.joined&&st.inv[a]&&Date.now()-st.inv[a]<90000){try{cs.c.send({k:"join",room:st.roomCode,ring:true})}catch(e){}}
   if(contact(a)){ringToken(a).then(function(tk){sendU(a,{k:"rk",tok:tk})}).catch(function(){});if(U.ringOut===a)sendU(a,{k:"ring",on:true})}
   if(contact(a)){delete U.reqs[a];if(U.addr>a)callAudioU(a);if(U.cur===a&&(U.talking||U.open))sendU(a,{k:"talk",on:true});flushU(a)}
   else if(!U.ignored[a]){U.reqs[a]={name:cs.name,kind:"req"}}
@@ -745,12 +774,12 @@ function ringOutU(){
   U.ringOut=a;sendU(a,{k:"ring",on:true});tone("out");paintChat();clearTimeout(U.ringT);U.ringT=setTimeout(function(){ringOutStopU()},40000);
 }
 function ringOutStopU(quiet){var a=U.ringOut;if(!a)return;U.note="";U.ringOut=null;clearTimeout(U.ringT);if(!quiet)sendU(a,{k:"ring",on:false});stopTone();paintChat()}
-function ringInU(a){
-  if(st.ringFrom)ringInStop();U.ringIn=a;$("inc-t").textContent=cname(a)+t("incomingc");$("inc").classList.remove("hide");tone("in");
-  clearTimeout(U.ringT);U.ringT=setTimeout(ringInStopU,45000);notify(cname(a)+t("incomingc"));
+function ringInU(a,room){
+  if(st.ringFrom)ringInStop();U.ringIn=a;U.ringRoom=room||"";$("inc-t").textContent=cname(a)+(room?t("grp"):t("incomingc"));$("inc").classList.remove("hide");tone("in");
+  clearTimeout(U.ringT);U.ringT=setTimeout(ringInStopU,45000);notify(cname(a)+(room?t("grp"):t("incomingc")));
 }
-function ringInStopU(){U.ringIn=null;clearTimeout(U.ringT);$("inc").classList.add("hide");stopTone();unnotify()}
-function answerU(){var a=U.ringIn;ringInStopU();if(!a||!linked(a))return;sendU(a,{k:"answer"});if(st.joined)leave();openChat(a);setOpenU(true)}
+function ringInStopU(){U.ringIn=null;U.ringRoom="";clearTimeout(U.ringT);$("inc").classList.add("hide");stopTone();unnotify()}
+function answerU(){var a=U.ringIn,room=U.ringRoom;ringInStopU();if(room){joinRoom(room,true);return}if(!a||!linked(a))return;sendU(a,{k:"answer"});if(st.joined)leave();openChat(a);setOpenU(true)}
 /* video with one contact */
 function tileU(id,stream,mine){
   var tl=$("uv-"+id);if(!tl){tl=document.createElement("div");tl.className="tile"+(mine?" mine":"");tl.id="uv-"+id;var v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.muted=true;var sp=document.createElement("span");tl.appendChild(v);tl.appendChild(sp);$("c-videos").appendChild(tl)}
@@ -769,6 +798,34 @@ function camOffU(){
   if(U.cam)U.cam.getTracks().forEach(function(tr){tr.stop()});U.cam=null;dropTileU("me");
   var L=U.cur&&U.links[U.cur];if(L){try{L.vOut&&L.vOut.close()}catch(x){}L.vOut=null}
   if(U.cur)sendU(U.cur,{k:"camoff"});$("c-cam").setAttribute("aria-pressed","false");$("c-flip").classList.add("hide");
+}
+/* group calls: a private room with a random name; people are rung into it or join by link */
+function newRoomCode(){return "call"+clean(b64(crypto.getRandomValues(new Uint8Array(24)))).slice(0,20)}
+function joinRoom(code,open){
+  if(st.joined)leave();if(U.cur)closeChat(true);
+  $("chat").classList.add("hide");$("home").classList.add("hide");$("join").classList.add("hide");
+  st.tmp=true;st.autoOpen=!!open;st.famCode=$("code").value;$("name").value=U.name||$("h-name").value||"?";$("code").value=code;join();
+}
+function inviteToRoom(a){
+  if(!st.joined||!st.roomCode)return;st.inv[a]=Date.now();
+  if(linked(a))sendU(a,{k:"join",room:st.roomCode,ring:true});else pushRing(a,"ring");
+  paintPick();
+}
+function roomLink(){return location.origin+location.pathname+"#room="+st.roomCode}
+function paintPick(){
+  var ul=$("r-list");ul.textContent="";
+  if(!U.contacts.length){var li0=document.createElement("li");li0.className="note";li0.textContent=t("nocon");ul.appendChild(li0);return}
+  U.contacts.forEach(function(ct){
+    var li=document.createElement("li"),b=document.createElement("button"),n=document.createElement("span"),sm=document.createElement("small"),sent=st.inv[ct.a]&&Date.now()-st.inv[ct.a]<60000;
+    n.textContent=ct.name;sm.textContent=sent?t("ringing2"):(linked(ct.a)?t("on"):t("offl"));if(sent)b.className="sent";
+    b.appendChild(n);b.appendChild(sm);b.addEventListener("click",function(){inviteToRoom(ct.a)});li.appendChild(b);ul.appendChild(li);
+  });
+}
+function startGroupFromChat(){
+  var a=U.cur;if(!a)return;var code=newRoomCode(),inCall=U.open;
+  if(linked(a))sendU(a,{k:"join",room:code,ring:!inCall});
+  joinRoom(code,true);if(!linked(a)){st.inv[a]=Date.now();pushRing(a,"ring")}else if(!inCall)st.inv[a]=Date.now();
+  $("r-pick").classList.remove("hide");paintPick();
 }
 /* screens */
 function openChat(a){
@@ -794,6 +851,7 @@ function paintU(){
   $("t-hintro").textContent=t("hintro");$("t-hname").textContent=t("hname");$("h-go").textContent=t("hgo");$("back").textContent=t("back");
   $("t-mycode").textContent=t("mycode");$("mycode").textContent=U.addr?fmt(U.addr):"";$("share").textContent=t("share");$("copy").textContent=t("copy");$("t-invite").textContent=t("tinvite");$("i-wa").textContent=t("iwa");$("i-sms").textContent=t("isms");$("i-copy").textContent=t("icopy");$("share").classList.toggle("hide",!navigator.share);$("t-codeinfo").textContent=t("codeinfo");
   $("t-add").textContent=t("add");$("t-aname").textContent=t("aname");$("t-acode").textContent=t("acode");$("a-go").textContent=t("ago");$("toroom").textContent=t("toroom");
+  $("m-open").textContent=t("meetopen");$("t-meet").textContent=t("tmeet");$("m-wa").textContent=t("iwa");$("m-sms").textContent=t("isms");$("m-copy").textContent=t("icopy");$("m-join").textContent=t("mjoin");$("m-new").textContent=t("mnew");
   $("install").textContent=t("install");$("ioshint").textContent=t("ioshint");$("inv-open").textContent=t("invopen");$("t-more").textContent=t("more");
   var nOn=U.contacts.filter(function(c){return linked(c.a)}).length,nUn=0;Object.keys(U.unread).forEach(function(k){nUn+=U.unread[k]});
   $("con-open").textContent=t("conopen")+" ("+U.contacts.length+")"+(nOn?"  ·  "+nOn+" "+t("on"):"")+(nUn?"  ·  "+nUn+" ✉":"");
@@ -864,6 +922,10 @@ $("c-text").addEventListener("keydown",function(e){if(e.key==="Enter"){e.prevent
 $("c-att").addEventListener("click",function(){$("c-file").click()});
 $("c-file").addEventListener("change",function(){var fs=Array.prototype.slice.call(this.files||[],0,5);this.value="";fs.reduce(function(p,f){return p.then(function(){return sendFile(f)})},Promise.resolve())});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&U.cur){delete U.unread[U.cur];renderMsgs()}});
+$("c-add").addEventListener("click",startGroupFromChat);
+$("r-add").addEventListener("click",function(){var p=$("r-pick");p.classList.toggle("hide");if(!p.classList.contains("hide"))paintPick()});
+$("r-wa").addEventListener("click",function(){window.open("https://wa.me/?text="+encodeURIComponent(t("rinvite")+roomLink()),"_blank","noopener")});
+$("r-copy").addEventListener("click",function(){var b=this;if(!navigator.clipboard)return;navigator.clipboard.writeText(roomLink()).then(function(){b.textContent=t("copied");setTimeout(function(){b.textContent=t("icopy")},1500)}).catch(function(){})});
 $("c-ring").addEventListener("click",function(){if(U.ringOut)ringOutStopU();else ringOutU()});
 $("c-open").addEventListener("click",function(){setOpenU(!U.open)});
 $("c-cam").addEventListener("click",function(){if(U.cam)camOffU();else camOnU()});
@@ -876,6 +938,15 @@ loadIdentity().then(paintU).catch(function(e){$("h-err").textContent=String(e&&e
 $("inv-open").addEventListener("click",function(){$("inv-panel").classList.toggle("hide")});
 function showCon(on){$("con-panel").classList.toggle("hide",!on);$("con-open").setAttribute("aria-expanded",String(on));store.set("ft.con",on?"1":"0")}
 $("con-open").addEventListener("click",function(){showCon($("con-panel").classList.contains("hide"))});
+/* meeting link: one link for many people, everyone who opens it lands in the same room */
+function meetCode(fresh){var c=store.get("ft.meet");if(fresh||!c||!/^[a-z0-9]{12,40}$/.test(c)){c="meet"+clean(b64(crypto.getRandomValues(new Uint8Array(24)))).slice(0,20);store.set("ft.meet",c)}return c}
+function meetLink(){return location.origin+location.pathname+"#room="+meetCode()}
+$("m-open").addEventListener("click",function(){meetCode();$("m-panel").classList.toggle("hide")});
+$("m-wa").addEventListener("click",function(){window.open("https://wa.me/?text="+encodeURIComponent(t("minvite")+meetLink()),"_blank","noopener")});
+$("m-sms").addEventListener("click",function(){location.href="sms:?&body="+encodeURIComponent(t("minvite")+meetLink())});
+$("m-copy").addEventListener("click",function(){var b=this;if(!navigator.clipboard)return;navigator.clipboard.writeText(meetLink()).then(function(){b.textContent=t("copied");setTimeout(paintU,1500)}).catch(function(){})});
+$("m-join").addEventListener("click",function(){joinRoom(meetCode(),true)});
+$("m-new").addEventListener("click",function(){var b=this;meetCode(true);b.textContent="✓";setTimeout(paintU,1200)});
 /* download / install as an app: one tap where the browser allows it, short steps where it does not */
 var installEvt=null,standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
 if(!standalone)$("getapp").classList.remove("hide");
@@ -885,7 +956,7 @@ $("install").addEventListener("click",function(){
   if(installEvt){var ev=installEvt;installEvt=null;ev.prompt();if(ev.userChoice)ev.userChoice.then(function(c){if(c&&c.outcome!=="accepted")$("ioshint").classList.remove("hide")}).catch(function(){});return}
   $("ioshint").classList.toggle("hide");
 });
-window.__u=U;U.mkInvite=inviteLink;
+window.__u=U;U.mkInvite=inviteLink;U.roomLink=roomLink;U.meetLink=meetLink;
 
 $("name").value=store.get("ft.name")||"";$("code").value=store.get("ft.code")||"";
 paint();
