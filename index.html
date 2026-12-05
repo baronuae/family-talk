@@ -1023,15 +1023,16 @@ function ringOutU(){
   var a=U.cur;if(!a)return;
   if(!linked(a)){
     if(!contact(a)||!contact(a).rt){$("c-who").textContent=cname(a)+t("coff");setTimeout(paintChat,3500);return}
-    U.ringOut=a;tone("out");paintChat();clearTimeout(U.ringT);U.ringT=setTimeout(function(){ringOutStopU()},90000);
-    pushRing(a,"ring").then(function(ok){if(U.ringOut!==a||linked(a))return;if(ok){U.note=t("pushed");paintChat()}else{ringOutStopU(true);$("c-who").textContent=cname(a)+t("coff");setTimeout(paintChat,3500)}});
+    U.ringOut=a;tone("out");paintChat();clearTimeout(U.ringT);U.ringT=setTimeout(function(){ringOutStopU()},75000);
+    pushRing(a,"ring").then(function(ok){if(U.ringOut!==a||linked(a))return;if(ok){U.note=t("pushed");U.pushed=a;paintChat();clearInterval(U.pushIv);U.pushIv=setInterval(function(){if(U.ringOut!==a||linked(a)){clearInterval(U.pushIv);return}pushRing(a,"ring")},7000)}else{ringOutStopU(true);$("c-who").textContent=cname(a)+t("coff");setTimeout(paintChat,3500)}});
     return;
   }
   U.ringOut=a;sendU(a,{k:"ring",on:true});tone("out");paintChat();clearTimeout(U.ringT);U.ringT=setTimeout(function(){ringOutStopU()},40000);
 }
-function ringOutStopU(quiet){var a=U.ringOut;if(!a)return;U.note="";U.ringOut=null;clearTimeout(U.ringT);if(!quiet)sendU(a,{k:"ring",on:false});stopTone();paintChat()}
+function ringOutStopU(quiet){var a=U.ringOut;clearInterval(U.pushIv);if(a&&U.pushed===a&&!linked(a))pushRing(a,"stop");U.pushed=null;if(!a)return;U.note="";U.ringOut=null;clearTimeout(U.ringT);if(!quiet)sendU(a,{k:"ring",on:false});stopTone();paintChat()}
 function ringInU(a,room){
-  if(st.ringFrom)ringInStop();U.ringIn=a;U.ringRoom=room||"";$("inc-t").textContent=cname(a)+(room?t("grp"):t("incomingc"));$("inc").classList.remove("hide");tone("in");
+  if(st.ringFrom)ringInStop();U.ringIn=a;U.ringRoom=room||"";
+  if(U.autoAns&&U.autoAns.a===a&&Date.now()-U.autoAns.t<90000){U.autoAns=null;setTimeout(answerU,300)}$("inc-t").textContent=cname(a)+(room?t("grp"):t("incomingc"));$("inc").classList.remove("hide");tone("in");
   clearTimeout(U.ringT);U.ringT=setTimeout(function(){var x=U.ringIn;ringInStopU();if(x)addMissed(x)},45000);notify(cname(a)+(room?t("grp"):t("incomingc")));
 }
 function ringInStopU(){U.ringIn=null;U.ringRoom="";clearTimeout(U.ringT);$("inc").classList.add("hide");stopTone();unnotify()}
@@ -1294,7 +1295,7 @@ $("fx-panel").addEventListener("click",function(e){if(e.target===this)this.class
 $("fx-file").addEventListener("change",function(){var f=this.files&&this.files[0];this.value="";if(!f)return;var im=new Image();im.onload=function(){FX.img=im;setFx("photo")};im.src=URL.createObjectURL(f)});
 window.__fx=FX;
 /* ---- version and update notice ---- */
-var APP_V="1.4.0";
+var APP_V="1.4.1";
 function checkUpdate(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==APP_V)$("upd").classList.remove("hide")}).catch(function(){})}
 $("upd").addEventListener("click",function(){var go=function(){location.reload()};if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).then(go,go);else go()});
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60*1000);document.addEventListener("visibilitychange",function(){if(!document.hidden)checkUpdate()});
@@ -1630,6 +1631,13 @@ var _closeChat=closeChat;closeChat=function(stay){_closeChat(stay);if(GMA&&!stay
 BK_KEYS.push("ft.gma");
 $("lang").addEventListener("click",function(){setTimeout(applyGma,0)});
 applyGma();
+
+/* ---- v1.4.1: "Answer" on the call notification opens Over and answers by itself ---- */
+(function(){
+  var mm=/[#&]ans=([a-z2-9]{12})/.exec(location.hash);
+  if(mm){U.autoAns={a:mm[1],t:Date.now()};try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+  try{navigator.serviceWorker.addEventListener("message",function(e){var d=e.data||{};if(d.k==="ans"&&typeof d.from==="string"){U.autoAns={a:d.from,t:Date.now()};if(U.ringIn===d.from)answerU()}})}catch(e){}
+})();
 })();
 </script>
 </body>
