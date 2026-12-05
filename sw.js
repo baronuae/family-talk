@@ -15,6 +15,7 @@ self.addEventListener("push",function(e){
         return self.registration.showNotification("Over",{body:ar?"فاتتك مكالمة من "+name:"Missed call from "+name,tag:"ft-miss-"+from,icon:"icon-192.png",badge:"icon-192.png",data:{from:from,miss:true}});
       });
     }
+    if(d.t==="test")return self.registration.showNotification(ar?"✅ الرنين يعمل":"✅ Ringing works",{body:ar?"هذا الجوال سيرن عندما يتصل بك أحد وOver مغلق.":"This phone will ring when someone calls you and Over is closed.",tag:"ft-test",renotify:true,icon:"icon-192.png",badge:"icon-192.png",vibrate:[600,200,600,200,600],data:{}});
     var msg=d.t==="msg";
     if(msg)return self.registration.showNotification("Over",{body:ar?name+" أرسل لك رسالة. افتح Over لقراءتها.":name+" sent you a message. Open Over to read it.",tag:"ft-msg",renotify:true,icon:"icon-192.png",badge:"icon-192.png",vibrate:[200],data:{from:from}});
     /* a call: the caller sends this again every few seconds, so the phone keeps ringing until it is answered or stopped */
