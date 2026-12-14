@@ -286,6 +286,21 @@ body.gma #inc .row button{min-height:110px;min-width:170px;font-size:30px}
 body.gma #inc #ans{background:#1faa59;color:#fff;border:0}
 #ed-ph-row{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
 #ed-ph-img{width:64px;height:64px;border-radius:50%;background:#b8c4ca center/cover no-repeat;flex:none}
+/* v1.5 bigger video in calls: the other person fills the screen, your camera is a small window in the corner */
+#chat:has(#c-videos .tile:not(.mine)) #c-videos{display:block;position:relative;max-height:none;flex:1 1 auto;min-height:56vh;padding:8px 12px;overflow:hidden}
+#chat:has(#c-videos .tile:not(.mine)) #c-videos .tile:not(.mine){position:absolute;inset:8px 12px;aspect-ratio:auto;border-radius:16px;background:#000}
+#chat:has(#c-videos .tile:not(.mine)) #c-videos .tile.mine{position:absolute;top:18px;inset-inline-end:22px;width:min(28vw,120px);height:auto;aspect-ratio:3/4;z-index:2;border:2px solid #fff;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#chat:has(#c-videos .tile:not(.mine)) #c-videos .tile.mine span{display:none}
+#chat:has(#c-videos .tile:not(.mine)) #c-msgs{flex:0 0 auto;max-height:64px;min-height:0}
+#chat:has(#c-videos .tile:not(.mine)) #c-ptt{width:84px;height:84px;font-size:14px!important;border-width:4px}
+#chat:has(#c-videos .tile:not(.mine)) #c-ptt small{display:none}
+.vfs{position:absolute;bottom:10px;inset-inline-end:10px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:3;display:grid;place-items:center}
+#chat.vfull:has(#c-videos .tile:not(.mine)) #c-videos{position:fixed;inset:0;z-index:60;min-height:0;height:100dvh;padding:0;background:#000}
+#chat.vfull:has(#c-videos .tile:not(.mine)) #c-videos .tile:not(.mine){inset:0;border-radius:0}
+#chat.vfull:has(#c-videos .tile:not(.mine)) #c-videos .tile.mine{top:calc(env(safe-area-inset-top) + 14px)}
+#chat.vfull:has(#c-videos .tile:not(.mine)) .vfs{bottom:calc(env(safe-area-inset-bottom) + 18px);width:56px;height:56px}
+body.gma .vfs{display:none}
+@media (orientation:landscape){#chat:has(#c-videos .tile:not(.mine)) #c-videos .tile:not(.mine) video{object-fit:contain}}
 </style>
 </head>
 <body>
@@ -1046,10 +1061,10 @@ function ringInStopU(){U.ringIn=null;U.ringRoom="";clearTimeout(U.ringT);$("inc"
 function answerU(){var a=U.ringIn,room=U.ringRoom;ringInStopU();if(a)clearMissed(a,180000);if(room){joinRoom(room,true);return}if(!a||!linked(a))return;sendU(a,{k:"answer"});if(st.joined)leave();openChat(a);setOpenU(true);if(GMA)setTimeout(camOnU,300)}
 /* video with one contact */
 function tileU(id,stream,mine){
-  var tl=$("uv-"+id);if(!tl){tl=document.createElement("div");tl.className="tile"+(mine?" mine":"");tl.id="uv-"+id;var v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.muted=true;var sp=document.createElement("span");tl.appendChild(v);tl.appendChild(sp);$("c-videos").appendChild(tl)}
+  var tl=$("uv-"+id);if(!tl){tl=document.createElement("div");tl.className="tile"+(mine?" mine":"");tl.id="uv-"+id;var v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.muted=true;var sp=document.createElement("span");tl.appendChild(v);tl.appendChild(sp);if(!mine){var fb=document.createElement("button");fb.type="button";fb.className="vfs";fb.textContent="⛶";fb.setAttribute("aria-label",lang==="ar"?"ملء الشاشة":"Full screen");fb.addEventListener("click",function(ev){ev.stopPropagation();var c=$("chat");var on=c.classList.toggle("vfull");fb.textContent=on?"✕":"⛶"});tl.appendChild(fb)}$("c-videos").appendChild(tl)}
   tl.querySelector("video").srcObject=stream;tl.querySelector("span").textContent=mine?t("you"):cname(id);var p=tl.querySelector("video").play();if(p&&p.catch)p.catch(function(){});
 }
-function dropTileU(id){var tl=$("uv-"+id);if(tl)tl.remove()}
+function dropTileU(id){var tl=$("uv-"+id);if(tl)tl.remove();if(!$("c-videos").querySelector(".tile:not(.mine)"))$("chat").classList.remove("vfull")}
 function camOnU(){
   var a=U.cur;if(!a)return;
   getCam(U.facing).then(function(s){
@@ -1095,7 +1110,7 @@ function startGroupFromChat(){
 function openChat(a){
   if(U.cur&&U.cur!==a)closeChat(true);
   U.cur=a;$("c-morerow").classList.add("hide");$("home").classList.add("hide");$("join").classList.add("hide");$("chat").classList.remove("hide");$("back").classList.remove("hide");
-  $("c-videos").textContent="";var L=U.links[a];if(L&&L.vStream)tileU(a,L.vStream,false);delete U.unread[a];renderMsgs();paintChat();
+  $("c-videos").textContent="";$("chat").classList.remove("vfull");var L=U.links[a];if(L&&L.vStream)tileU(a,L.vStream,false);delete U.unread[a];renderMsgs();paintChat();
 }
 function closeChat(stay){
   if(!U.cur)return;talkU(false);if(U.open||U.cam)sendU(U.cur,{k:"hang"});if(U.open)setOpenU(false);camOffU();ringOutStopU();dropTileU(U.cur);U.cur=null;
@@ -1302,7 +1317,7 @@ $("fx-panel").addEventListener("click",function(e){if(e.target===this)this.class
 $("fx-file").addEventListener("change",function(){var f=this.files&&this.files[0];this.value="";if(!f)return;var im=new Image();im.onload=function(){FX.img=im;setFx("photo")};im.src=URL.createObjectURL(f)});
 window.__fx=FX;
 /* ---- version and update notice ---- */
-var APP_V="1.4.3";
+var APP_V="1.5.0";
 function checkUpdate(){fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==APP_V)$("upd").classList.remove("hide")}).catch(function(){})}
 $("upd").addEventListener("click",function(){var go=function(){location.reload()};if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).then(go,go);else go()});
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,10*60*1000);document.addEventListener("visibilitychange",function(){if(!document.hidden)checkUpdate()});
